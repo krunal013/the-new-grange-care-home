@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+body {
+  font-family: var(--font-livvic), sans-serif;
+}
+
+/* Width of scrollbar */
+::-webkit-scrollbar {
+  width: 8px; /* decrease size */
+}
+
+/* Track (background) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Scroll thumb (the draggable part) */
+::-webkit-scrollbar-thumb {
+  background: #8a4ff0;
+  border-radius: 10px;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: #8a4ff0; /* darker purple */
+}
+
+/* From Uiverse.io by Voxybuns */ 
+.whitebgbutton {  
+  /* Variables */
+  --button_radius: 3em;
+  --button_color: #ffffff;
+  --button_outline_color: #923dce;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--button_radius);
+  background: var(--button_outline_color);
+}
+
+.button_top {
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid var(--button_outline_color);
+  border-radius: var(--button_radius);
+  padding: 0.55em 1.5em;
+  background: var(--button_color);
+  color: var(--button_outline_color);
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+}
+
+.whitebgbutton:hover .button_top {
+  /* Pull the button upwards when hovered */
+  transform: translateY(-0.33em);
+}
+
+.whitebgbutton:active .button_top {
+  /* Push the button downwards when pressed */
+  transform: translateY(0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 10s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-scroll {
+    animation: none;
+  }
+}
+
+/* =========================================
+   PREMIUM PRELOADER
+========================================= */
+
+@keyframes loaderFloat {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0px) scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+
+  100% {
+    opacity: 0.7;
+    transform: translateY(0px) scale(0.98);
+  }
+}
+
+.animate-loaderFloat {
+  animation: loaderFloat 3s ease-in-out infinite;
+}
+
+/* moving gradients */
+
+/* =========================================
+   PREMIUM MOVING GRADIENTS
+========================================= */
+
+.loader-gradient {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+/* Purple */
+.loader-gradient-1 {
+  width: 520px;
+  height: 520px;
+  background: #a855f7;
+
+  top: -10%;
+  left: -10%;
+
+  animation:
+    gradientMove1 2s ease-in-out infinite alternate;
+}
+
+/* Pink */
+.loader-gradient-2 {
+  width: 480px;
+  height: 480px;
+  background: #ec4899;
+
+  bottom: -10%;
+  right: -10%;
+
+  animation:
+    gradientMove2 4s ease-in-out infinite alternate;
+}
+
+/* Lavender */
+.loader-gradient-3 {
+  width: 420px;
+  height: 420px;
+  background: #c4b5fd;
+
+  top: 30%;
+  left: 35%;
+
+  animation:
+    gradientMove3 6s ease-in-out infinite alternate;
+}
+
+/* =========================
+   MOTION
+========================= */
+
+@keyframes gradientMove1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(220px, 120px) scale(1.15);
+  }
+
+  50% {
+    transform: translate(120px, 260px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(320px, 100px) scale(1.1);
+  }
+
+  100% {
+    transform: translate(180px, 280px) scale(1);
+  }
+}
+
+@keyframes gradientMove2 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(-250px, -140px) scale(1.2);
+  }
+
+  50% {
+    transform: translate(-120px, -280px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(-340px, -120px) scale(1.1);
+  }
+
+  100% {
+    transform: translate(-180px, -260px) scale(1);
+  }
+}
+
+@keyframes gradientMove3 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(-180px, 140px) scale(1.1);
+  }
+
+  50% {
+    transform: translate(140px, -180px) scale(1.2);
+  }
+
+  75% {
+    transform: translate(-120px, -100px) scale(0.92);
+  }
+
+  100% {
+    transform: translate(200px, 120px) scale(1);
+  }
+}
+
+ @keyframes scroll-left {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+           transform: translateX(calc(-50% - 12px));
+          }
+        }
+       .animate-scroll-left {
+  animation: scroll-left 130s linear infinite;
+  will-change: transform;
+}

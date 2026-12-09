@@ -1,0 +1,625 @@
+[
+  {
+    "name": "Heather W",
+    "relation": "Wife of Resident",
+    "date": "17 September 2026",
+    "rating": null,
+    "review": "I trust the staff implicitly. It is a hard decision to put your loved one suffering dementia into a care home but 1 person cannot be on duty 24/7, have to clean carpets daily, often change beds and have 4 lots of washing a day while constantly watching the person deteriorating and putting himself and you in danger. He entered in May when I was in hospital. In august we had the happiest day we have had since he entered it was the free annual barbeque. Barry and his assistant Kristina cooked the usual high quality lunch for 50then went straight out to the garden to barbeque a succulent meal for 150. The entertainment was wonderful Ivor is an Elvis tribute and he is excellent and pay tribute to other artists as well. His costumes are always fantastic as is his performances he performs top quality venues like Canary Warf but he also performs in several care homes but he always says the New Grange is his favourite because the staff are so patient, consciences and work as a team. Emma and Geron can often be seen helping residents and serving at tables. Both are accessible to relatives and communicate well. All the staff soon learn the residents names. The cleaner are always cleaning. CCTV and regular checks ensure that resident get support that they need."
+  },
+  {
+    "name": "Ronald J",
+    "relation": "Son of Resident",
+    "date": "24 February 2026",
+    "rating": null,
+    "review": "Great care home. Brilliant staff. Always made to feel welcome. Staff do all they can to make residents comfortable. Entertainment is outstanding. Entertainment leader has a great imagination for all upcoming activities. All staff join in with dancing and keeping everybody happy"
+  },
+  {
+    "name": "R S",
+    "relation": "Son of Resident",
+    "date": "28 October 2025",
+    "rating": null,
+    "review": "Was my dads birthday on 15th September....and the home done a cake and basically made an effort to make it a good day....i cud write an excellent review every month without even being there as i know they always go above n beyond with all the things they do for the residents...activities 10/10 staff 10/10......keep sayin i was so lucky to of found this place for my dad... i love them all...."
+  },
+  {
+    "name": "Mark S",
+    "relation": "Son-in-law of Resident",
+    "date": "19 August 2025",
+    "rating": null,
+    "review": "Excellent home. Clean, staff nice, food freshly cooked, free meals for family visitors, lots of activities. Fair value too."
+  },
+  {
+    "name": "Julia C",
+    "relation": "Daughter of Resident",
+    "date": "19 August 2025",
+    "rating": null,
+    "review": "I am very pleased that we chose this dementia home for our mum. The staff are all lovely and mum is very happy there. We have just attended a summer BBQ which was such fun with lots of family members attending. The residents were included in the preperations during the months leading up to the event with painting and making props for the flower power theme. The food is homecooked daily and the care superb!"
+  },
+  {
+    "name": "S H",
+    "relation": "Relative of Resident",
+    "date": "1 August 2025",
+    "rating": null,
+    "review": "I recently visited The New Grange Care Home for their summer barbecue and I was genuinely impressed. The whole afternoon was a real treat. The staff were incredibly kind, helpful, and clearly passionate about the care they provide. The food was delicious and plentiful, with something for everyone. You could tell a lot of thought had gone into the menu and presentation. The atmosphere was relaxed, cheerful, and full of life. The entertainment was fantastic and had everyone smiling and getting involved. It really brought the whole event together. What stood out most was the genuine sense of care and community. It wasn't just a well-run event. It felt warm, personal, and meaningful to everyone there. The New Grange is doing a wonderful job and it shows in everything they do. A big thank you to the entire team."
+  },
+  {
+    "name": "J S",
+    "relation": "Daughter of Resident",
+    "date": "18 January 2024",
+    "rating": null,
+    "review": "A very well-run care home. The staff are very caring/friendly to Dad and nothing is too much trouble. Food provided is excellent and they even offer us meals if we are there. The lounges and dining room are clean/disinfected after use several times a day. Residents are encouraged to take part in activities most days and entertainment is provided weekly, visiting singers and \"old time\" music played each day, which Dad and the other residents love. I feel satisfied Dad is being looked after and well cared for."
+  },
+  {
+    "name": "W N",
+    "relation": "Friend of Resident",
+    "date": "10 January 2024",
+    "rating": null,
+    "review": "Found the care home to be very welcoming, clean and fresh. Staff that I met were very polite and welcoming and nothing was a problem. Other residents that I saw seemed very relaxed and happy. Overall, it seemed a lovely, friendly home."
+  },
+  {
+    "name": "M S",
+    "relation": "Daughter of Resident",
+    "date": "5 January 2024",
+    "rating": null,
+    "review": "The New Grange Care Home has a really caring atmosphere. The staff are consistent so there is always a familiar face. Any medical issues are dealt with promptly with generally good communication to the next of kin. The decoration around the home including photos of the residents is always current cheerful and colourful! A social media platform page shows the activities that are offered on a daily basis to keep the family informed."
+  },
+  {
+    "name": "S J",
+    "relation": "Daughter of Resident",
+    "date": "4 January 2024",
+    "rating": null,
+    "review": "This is a lovely home my mum has been here over two years and has been treated with dignity and respect - staff however need to greet families with a smile and say hello (only certain staff do this). The home itself is bright and sunny but lacks a homely feel - I know that it's hard as it's a small home and all the residents are together mainly in one room and some are more mobile than others and tend to walk around with nowhere to go apart from a small lounge area. Which looks exactly the same as the main area, maybe a change of furniture or create a homely lounge."
+  },
+  {
+    "name": "P H",
+    "relation": "Sister of Resident",
+    "date": "28 December 2023",
+    "rating": null,
+    "review": "A very caring home. Relatives are made very welcome. It's always a pleasure to visit my brother and to chat with the staff and residents."
+  },
+  {
+    "name": "Adele M",
+    "relation": "Daughter of Resident",
+    "date": "22 December 2023",
+    "rating": null,
+    "review": "Mum settled really well at The New Grange Care Home. The team of staff are so caring and work extremely hard and long hours, this doesn't deter them from caring for all the residents on an individual basis, treating each resident with dignity and respect. Mum suffered a heart attack and the team were quick to respond and get the medical care she needed. The care she has received has been amazing. Thank you."
+  },
+  {
+    "name": "Gordon D",
+    "relation": "Husband of Resident",
+    "date": "22 December 2023",
+    "rating": null,
+    "review": "Everything that has been done throughout the whole year has been done with care, kindness and indeed love. Nothing has been too much trouble, everything asked for has been done, at all times, particularly on the health and well-being side. The property is always clean and well maintained and kept warm when necessary. Well done New Grange and thanks."
+  },
+  {
+    "name": "Madeline H",
+    "relation": "Daughter-in-law of Resident",
+    "date": "20 December 2023",
+    "rating": null,
+    "review": "I am very comfortable that my relative is happy and well looked after."
+  },
+  {
+    "name": "J P",
+    "relation": "Daughter of Resident",
+    "date": "20 December 2023",
+    "rating": null,
+    "review": "Staff always welcoming and friendly. Home is bright and cheery. Extra effort was made to improve and decorate the environment. The food was very good and freshly prepared. Lots of extra activities to keep residents engaged as much as possible."
+  },
+  {
+    "name": "Michelle T",
+    "relation": "Daughter of Resident",
+    "date": "14 December 2023",
+    "rating": null,
+    "review": "Mum (and late Dad) were admitted in May 2020. The staff have always been lovely, and I have been involved in all the decision-making with them. I feel that Mum is safe and secure there."
+  },
+  {
+    "name": "R M",
+    "relation": "Daughter-in-law of Resident",
+    "date": "13 December 2023",
+    "rating": null,
+    "review": "A very well-run home with good leadership and happy staff. Always greeted with a smile, treat residents with dignity and respect and very interactive with all no matter which level of dementia. Lovely home-cooked meals, plenty of activities, always kept updated on family members (mum) and nothing is ever too much, always on the ball."
+  },
+  {
+    "name": "Anita M",
+    "relation": "Daughter of Resident",
+    "date": "30 March 2023",
+    "rating": null,
+    "review": "The philosophy of the home was positively reflected in the way the staff related to the residents. They were attentive and caring and there are a lot of activities for residents. The downside was that it was very institutional, with all residents sitting in one large room, particularly as the weather became colder and there were fewer places for them to go. There is a small room which is hardly used as there is no atmosphere due to it being a walk-through area. On occasion, I was asked to buy more clothes for my mother, pyjamas, trousers, tops etc. but when I went there she was often wearing someone else's clothes. I did ask for her to be in her own clothes but this was never kept to. I also wrote an email which was never responded to, despite sending it three times. This may have been that they knew she would pass away soon, but this was not mentioned to me. When my mother passed there was no acknowledgement by management, no sympathetic email or card, which we thought poor."
+  },
+  {
+    "name": "Christina T",
+    "relation": "Wife of Resident",
+    "date": "9 February 2023",
+    "rating": null,
+    "review": "Just wish to say that my dear husband is very well cared for and just loves the drumming you do on a Tuesday. I am so happy we can now be together again; thank you all. Love the staff, and the meals are very good - just a big thank you."
+  },
+  {
+    "name": "Joyanne W",
+    "relation": "Friend of Resident",
+    "date": "13 January 2023",
+    "rating": null,
+    "review": "I came to visit a family friend and was very impressed with the general cleanliness of all the areas we went to. The staff were friendly and helpful and showed great care, kindness and compassion. The Covid precautions were all adhered to and it felt very safe. We were so glad our friend was in such a lovely place."
+  },
+  {
+    "name": "P K",
+    "relation": "Daughter of Resident",
+    "date": "6 January 2023",
+    "rating": null,
+    "review": "The staff are always friendly. I get offered to stay and eat with my mum every time I visit. They always treat her with respect. Able to speak to management whenever I want. Cannot fault the care she has there and she has the freedom to walk around."
+  },
+  {
+    "name": "N R",
+    "relation": "Daughter of Resident",
+    "date": "31 October 2022",
+    "rating": null,
+    "review": "We looked at several care homes and this is the one where management made us feel the most welcome. The staff and residents looked happy and the rooms were beautifully decorated. Dad settled in very quickly and was in a better routine and more engaged than at home. We are always invited to eat with Dad and there are no restrictions to visiting hours - I am there every day spending quality time with him. The food menu is excellent - great variety. The entertainment/activities team are brilliant and you can see what they have been up to on social media - fantastic photos. The two barbecues we attended this year were extremely well organised - hats off to the kitchen staff, creative team and staff in general. Any concerns you may have, don't be shy, speak to the staff and they will resolve it for you. The diversity of staff for me is great as it helps with communication. They all do their jobs with a smile - they are the reason why the residents are happy. Thank you."
+  },
+  {
+    "name": "Shane J",
+    "relation": "Son of Resident",
+    "date": "17 October 2022",
+    "rating": null,
+    "review": "The staff are excellent and the improved facilities allow for a really comfortable and dignified stay for the residents. I feel relaxed knowing that my mother is receiving such good care."
+  },
+  {
+    "name": "Jeanette F",
+    "relation": "Daughter of Resident",
+    "date": "17 October 2022",
+    "rating": null,
+    "review": "This home is so comfortable with plenty of staff around all the time. It is clean and has a lot of room for residents who range from not having dementia to those with severe dementia. The same staff are still there since my mother moved in 3 years ago, which I think says a lot about the atmosphere. They all know what each resident needs as well as their personalities, and that makes me confident my mother is comfortable and looked after. The daily activities clearly stimulate residents which keeps them motivated."
+  },
+  {
+    "name": "Hannah M",
+    "relation": "Granddaughter of Resident",
+    "date": "13 October 2022",
+    "rating": null,
+    "review": "I am delighted my grandfather is at the New Grange. The home is lovely and the level of care is excellent. The staff seem to genuinely care about the residents and I feel my grandfather is in the best hands. The entertainment I have seen is wonderful - singing, dancing, snake handling and BBQs and garden parties in the summer. The staff join in with enthusiasm and some even come in on their day off. The management are always helpful and friendly, even going as far as to help fill in forms. When my parents and I visited a few months ago, we were invited to join my grandfather for lunch (which was delicious). I can't imagine a more lovely care home."
+  },
+  {
+    "name": "Manal D",
+    "relation": "Daughter-in-law of Resident",
+    "date": "5 October 2022",
+    "rating": null,
+    "review": "The staff have been very good in getting my father-in-law settled in. His condition has improved since he moved into The New Grange care home. He is well looked after and has been very happy with the staff and food provided."
+  },
+  {
+    "name": "Kenneth B",
+    "relation": "Husband of Resident",
+    "date": "4 October 2022",
+    "rating": null,
+    "review": "I have found the staff and management good and willing to help. The food is good plus the care by the staff is always good."
+  },
+  {
+    "name": "D N",
+    "relation": "Wife of Resident",
+    "date": "16 September 2022",
+    "rating": null,
+    "review": "My husband has been at The New Grange since January 2017. It is an amazing home to the residents! It is quite simply \"the best\"."
+  },
+  {
+    "name": "Carley G",
+    "relation": "Daughter of Resident",
+    "date": "6 September 2022",
+    "rating": null,
+    "review": "The New Grange Care home have always provided the best care for my mother. They strive individually and as a team, to be the best for all residents. The activity days are engaging and entertaining. My mum loves it and I wouldn't want her to be anywhere else."
+  },
+  {
+    "name": "Simon T",
+    "relation": "Son of Resident",
+    "date": "3 September 2022",
+    "rating": null,
+    "review": "Attended a wonderful barbecue at The New Grange Care Home - lots of music, sun and fun. The staff are a fantastic team who ensured everyone there was catered for and were warm and inviting. Great food, great facilities and a superb raffle finished the day nicely. I thoroughly recommend The New Grange for caring for a loved one, unbeatable!"
+  },
+  {
+    "name": "P M",
+    "relation": "Son of Resident",
+    "date": "30 August 2022",
+    "rating": null,
+    "review": "Very good, caring home. Always kept informed, lots of activities and events for residents and family. Would highly recommend it."
+  },
+  {
+    "name": "S B",
+    "relation": "Wife of Resident",
+    "date": "25 August 2022",
+    "rating": null,
+    "review": "My husband has been in respite care at The New Grange Care Home for eleven weeks. He has settled in well, much better than anyone expected. He is much more relaxed than before. The staff are wonderfully caring and nothing is too much trouble for them. The food is excellent and they have responded to my husband's needs and likes - he has diabetes type 2 and is vegetarian. They seem to have a range of activities - singing, chair exercises and arts and crafts. In the beginning, my husband did join in with some painting, but I'm not sure he has done much recently, but it's good they are available."
+  },
+  {
+    "name": "Renie R",
+    "relation": "Wife of Resident",
+    "date": "25 April 2022",
+    "rating": null,
+    "review": "I would like to thank all care staff for looking after my husband and me on this journey. They went above and beyond to give my husband his dignity and to keep him very happy. My husband smoked, they even put electric heaters outside so he wouldn't be cold. At the end, I moved in and they looked after me as well again above and beyond. I don't know how to thank them. If you read this all I can say is don't look anywhere else, The New Grange is outstanding. I love you all."
+  },
+  {
+    "name": "D N",
+    "relation": "Wife of Resident",
+    "date": "26 July 2021",
+    "rating": null,
+    "review": "My husband has been at The New Grange Care home since January 2018. The love and care he receives is second to none!"
+  },
+  {
+    "name": "Janet W",
+    "relation": "Friend of Resident",
+    "date": "19 July 2021",
+    "rating": null,
+    "review": "Our friend receives good care from the home, we are kept well informed about his needs and care."
+  },
+  {
+    "name": "P H",
+    "relation": "Husband of Resident",
+    "date": "19 July 2021",
+    "rating": null,
+    "review": "A really well run home with happy and cheerful staff. The new improvements to the home are excellent. Well done to all."
+  },
+  {
+    "name": "Carolynn A",
+    "relation": "Daughter of Resident",
+    "date": "15 July 2021",
+    "rating": null,
+    "review": "The New Grange Care Home is a very well run specialist dementia care home. It is welcoming, staff are caring. There seems to be no behaviour they cant handle and residents soon settle. the home has a happy vibe. It is a comfort to have Mum cared for by the New Grange team. She is very much valued as an individual. It is the best care home in West Sussex in my opinion for anyone suffering from dementia you won't find better. The owners have invested in improving the lounges and a beautiful glass corridor to benefit the residents."
+  },
+  {
+    "name": "R C",
+    "relation": "Son of Resident",
+    "date": "14 July 2021",
+    "rating": null,
+    "review": "The care home is well run and retains most of its staff, who are courteous and caring. The home has undergone a major refurbishment with impressive results to all of its facilities."
+  },
+  {
+    "name": "Martin B",
+    "relation": "Son of Resident",
+    "date": "18 January 2021",
+    "rating": null,
+    "review": "After several years in the home, my mother has been cared for 100%. I have no worries or concerns that the care she receives is not up to the high standards that we all wish for our parents. It’s certainly the best place for her since the death of my father which she regretfully couldn’t cope with."
+  },
+  {
+    "name": "K B",
+    "relation": "Daughter of Resident",
+    "date": "21 February 2020",
+    "rating": null,
+    "review": "The New Grange Care Home is a fantastic dementia specialist care home. Residents are cared for with respect and dignity. The staff are friendly, caring and engage the residents in fun activities; bringing purpose and structure to their days. My dad is very happy there, and the level of care means that we can relax, knowing his best interest will always be catered for."
+  },
+  {
+    "name": "Tracey L",
+    "relation": "Niece of Resident",
+    "date": "21 February 2020",
+    "rating": null,
+    "review": "New Grange has done its utmost to support my Auntie. She is in far better health than when she first came from hospital i.e pressure sores now resolved. Thank you so much for your care and attention. I know Auntie keeps you all on your toes. We really appreciate what you do."
+  },
+  {
+    "name": "M F",
+    "relation": "Son of Resident",
+    "date": "11 February 2020",
+    "rating": null,
+    "review": "Mum is 98-years and has been a resident for nearly two years. She has been well looked after for all of this period and above all is happy. All her needs are met, which takes all the pressure from the family. I cannot speak highly enough of the care Mum receives."
+  },
+  {
+    "name": "E H",
+    "relation": "Daughter of Resident",
+    "date": "7 February 2020",
+    "rating": null,
+    "review": "The day my father arrived at The New Grange he was instantly uplifted. He is no longer fearful, enjoying the care and the company of the lovely staff who are patient, caring and always on the ball. He is now a healthy weight and I love the lunches when occasionally I join my father. The activities are fun and varied, he particularly likes the singalongs, quizzes and crafts."
+  },
+  {
+    "name": "S W",
+    "relation": "Daughter of Resident",
+    "date": "5 February 2020",
+    "rating": null,
+    "review": "Consistently staff have been helpful and supportive to residents and us, as family members. Residents, generally, are treated with respect and affection."
+  },
+  {
+    "name": "Steve L",
+    "relation": "Grandson of Resident",
+    "date": "29 January 2020",
+    "rating": null,
+    "review": "Fantastic! Such a relief to find a home with such caring staff, facilities and activities. The Manager and the team care for the residents as if they were their own family! Wonderful."
+  },
+  {
+    "name": "Adrian W",
+    "relation": "Son of Resident",
+    "date": "24 January 2020",
+    "rating": null,
+    "review": "Mum is very happy at The New Grange. She was admitted to the home in an emergency as Dad went into hospital. Another home she went into initially couldn't cope with Mum's behavior. The New Grange were excellent in a crisis! The management assessed her with short notice and were confident that The New Grange could manage. The New Grange has been excellent for Mum and she settled immediately. She has a good report with the caring staff. It really is a dementia specialist home."
+  },
+  {
+    "name": "Daphne C",
+    "relation": "Wife of Resident",
+    "date": "17 January 2020",
+    "rating": null,
+    "review": "The staff are very caring as they are doing a difficult job. The meals are nutritious and varied."
+  },
+  {
+    "name": "J C",
+    "relation": "Niece of Resident",
+    "date": "22 November 2019",
+    "rating": null,
+    "review": "My uncle has been extremely well looked after at New Grange. The staff are so kind, caring and friendly. Last week it was my uncle and aunts Diamond Anniversary and the home put on a wonderful 'get together' there. It was absolutely brilliant and emotional. They sorted everything from entertainment, food and a special card from the Queen. They made sure that my uncle was comfortable from beginning to end. A big 'thank you'."
+  },
+  {
+    "name": "E B",
+    "relation": "Sister-in-law of Resident",
+    "date": "22 November 2019",
+    "rating": null,
+    "review": "I enjoyed my visit, found it very well run. Staff very cheerful and prepared to look after everyone comfortably, could not do enough smiling, a good word all around. Very happy environment enjoyed my visit."
+  },
+  {
+    "name": "Jayne W",
+    "relation": "Daughter-in-law of Resident",
+    "date": "4 November 2019",
+    "rating": null,
+    "review": "Like most families, we were worried about having to put my father in law in a care home and how he would settle, but actually he has settled well. The home always makes sure to keep us informed of how he is and when he is poorly and we have complete faith they will keep him safe and comfortable. The staff understand that it is a difficult time for families and have been as kind and supportive as they can. Today the home put on a special diamond wedding celebration on for my in-laws and they even went to the trouble of organising a card from the Queen, the Mayor to attend and an Elvis impersonator along with a lovely buffet. We were able to bring in champagne and invite all the people that would have come along if it had been a normal family celebration at home, and we were able to have use of a room just for us all, which made what could have been quite a sad day because of my father in law's dementia and frailty, into something special for them both and all the family that attended."
+  },
+  {
+    "name": "Ami G",
+    "relation": "Daughter of Resident",
+    "date": "4 November 2019",
+    "rating": null,
+    "review": "I cannot recommend highly enough. The care my father and our family received was excellent, we knew without doubt that he was being very well looked after."
+  },
+  {
+    "name": "Tracey W",
+    "relation": "Daughter of Resident",
+    "date": "20 June 2019",
+    "rating": null,
+    "review": "Such a lovely care home. Everyone is so kind, caring and friendly. Such a relief to see my mother receive kind, friendly and compassionate support. I feel so lucky to have come across this place. The perfect choice. I would recommend to anyone, even I feel part of the family. They really go to great lengths to make the residents and visitors feel at home. Thank you all of you."
+  },
+  {
+    "name": "J D",
+    "relation": "Son of Resident",
+    "date": "12 September 2018",
+    "rating": null,
+    "review": "My mother has benefitted greatly in The New Grange. She is also happy there so that is recommendation enough."
+  },
+  {
+    "name": "K T",
+    "relation": "Daughter-in-law of Resident",
+    "date": "12 September 2018",
+    "rating": null,
+    "review": "Individual needs and wishes catered for in a cheerful environment with well thought out activities, excellent meals giving enough of a timescale for residents to eat at their time of choosing and pace of eating. As residents become unable to use the toilets themselves, this is detected quickly and there is no smell so often associated with other care homes. It will be much appreciated by visitors when the car park is extended."
+  },
+  {
+    "name": "Marilyn R",
+    "relation": "Daughter of Resident",
+    "date": "12 September 2018",
+    "rating": null,
+    "review": "Management and care cannot be faulted. Always kept informed on both health care and activities organised. Quarterly meetings with management for friends and family of residents. Although can always speak to all members of staff at any time without the need for an appointment. Excellent care given."
+  },
+  {
+    "name": "Jean S",
+    "relation": "Daughter of Resident",
+    "date": "12 September 2018",
+    "rating": null,
+    "review": "Compared to my mother's previous care home the New Grange is more like a hotel. All staff are courteous, caring and adaptable to the resident's needs. My relative has been living here for nearly 3 years and I am totally confident in the care she receives."
+  },
+  {
+    "name": "Jenny B",
+    "relation": "Daughter of Resident",
+    "date": "12 September 2018",
+    "rating": null,
+    "review": "My mother became a resident of this care home in February of this year and was extremely anxious and disorientated at first. However, with the care and support of staff (in often difficult circumstances) she has settled and now enjoys life at The New Grange. Thank you, everyone."
+  },
+  {
+    "name": "Loraine B",
+    "relation": "Daughter of Resident",
+    "date": "4 June 2018",
+    "rating": null,
+    "review": "For the time I have spent visiting the home to see my Mother I have found it to be a very comfortable and relaxed atmosphere. Everyone is very friendly and helpful, nothing is too much trouble and they go out of their way to make the residents happy and join in any activities or musical events that take place every week. They also have the services that certain residents require on a weekly or periodical basis i.e., chiropody and hairdressers and they carry out other treatments that perk up the ladies, namely manicure. I know my Mum enjoys this pampering. All in all, I feel it is a very professional and efficiently run home."
+  },
+  {
+    "name": "Daniella S",
+    "relation": "Granddaughter of Resident",
+    "date": "9 February 2018",
+    "rating": null,
+    "review": "Overall my granddad's experience has been positive. A few minor hygiene issues have been noticed but very minor details. The team here are always connecting with the residents and personable."
+  },
+  {
+    "name": "Julie F",
+    "relation": "Wife of Resident",
+    "date": "30 January 2018",
+    "rating": null,
+    "review": "Very efficient, caring and friendly high level of knowledge and good homemade food cooked to a very high standard every day. Very pleased with the level of care and all the activities that take place."
+  },
+  {
+    "name": "A D",
+    "relation": "Son of Resident",
+    "date": "29 January 2018",
+    "rating": null,
+    "review": "My mother has deteriorated significantly during the years she has been a resident and the staff have always supported the family to understand her condition and needs. Mum receives the best care and is always kept clean, well dressed and comfortable. Staff are always smiling and friendly and make time for a chat regardless of how busy they are. Thank you."
+  },
+  {
+    "name": "C D",
+    "relation": "Daughter-in-law of Resident",
+    "date": "29 January 2018",
+    "rating": null,
+    "review": "A family member has been in The New Grange for several years and has always been well cared for and treated with utmost respect. Staff are fantastic and go above and beyond to care for residents and support their families."
+  },
+  {
+    "name": "Stacy W",
+    "relation": "Relative of Resident",
+    "date": "26 January 2018",
+    "rating": null,
+    "review": "Brilliant home, kind and caring staff, always happy and chatty. My father has fitted in well and enjoys his stay here, would recommend to anyone."
+  },
+  {
+    "name": "L D",
+    "relation": "Son of Resident",
+    "date": "26 January 2018",
+    "rating": null,
+    "review": "A small family style well-managed care home (42 bed). Staff always most helpful and correctly focused on the residents. Phone calls directed to individuals wherever possible (medical routines permitting). Dedicated kitchen, welfare and activity coordinators. Regular indoor activities, plus garden events occasionally, including volunteers displays, outdoors catering/BBQ's and music/singing/dancing!"
+  },
+  {
+    "name": "Stella D",
+    "relation": "Daughter-in-law of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "I have found this home very good. The staff are all so friendly also there is lots of entertainment."
+  },
+  {
+    "name": "Louie D",
+    "relation": "Grandson of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "Friendly and clean. My nan likes it here."
+  },
+  {
+    "name": "M D",
+    "relation": "Daughter of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "A fantastic homely feel to the place. All the residents are put at ease and actively engaged in activities."
+  },
+  {
+    "name": "A G",
+    "relation": "Friend of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "Since admission card has been really settled and happy. She participates in all activities and enjoys a good sing song. The staff are friendly and welcoming and nothing is too much trouble. We looked at lots of home and this is by far the best we had seen."
+  },
+  {
+    "name": "Amanda R",
+    "relation": "Daughter of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "Excellent dementia specialist home. We can rest in the knowledge that mum is safe, secure and being well looked after. The staff are attentive and manager approachable and caring. I wouldn't hesitate to recommend The New Grange Care Home."
+  },
+  {
+    "name": "Georgina M",
+    "relation": "Granddaughter of Resident",
+    "date": "25 January 2018",
+    "rating": null,
+    "review": "Always made to feel welcome. Offered a drink every time. Always an activity going on for residents. I would recommend."
+  },
+  {
+    "name": "Matthew G",
+    "relation": "Son of Resident",
+    "date": "19 January 2018",
+    "rating": null,
+    "review": "My mum has been at The New Grange for many years. The home has been updated several times. The staff are always helpful, friendly and show compassion to all the residents and relatives."
+  },
+  {
+    "name": "Leigh W",
+    "relation": "Friend of Resident",
+    "date": "19 January 2018",
+    "rating": null,
+    "review": "I have been visiting my friend for many years and have seen her decline over this time. The staff have been amazing at anticipating her every need. She was always treated with dignity and respect and I am so happy with the care that she had received."
+  },
+  {
+    "name": "Mary D",
+    "relation": "Daughter of Resident",
+    "date": "19 January 2018",
+    "rating": null,
+    "review": "This is a wonderful, friendly home where the care is all-encompassing. There are plenty of interesting activities to keep the residents actively engaged. The staff are all approachable and made me feel at ease. There is always someone in attendance if a resident needs attention."
+  },
+  {
+    "name": "Harvey C",
+    "relation": "Friend of Resident",
+    "date": "19 January 2018",
+    "rating": null,
+    "review": "I have been at The New Grange numerous times. Staff and management are always approachable and helpful. Food is always great. They always treat residents with respect."
+  },
+  {
+    "name": "Joanna S",
+    "relation": "Daughter of Resident",
+    "date": "15 January 2018",
+    "rating": null,
+    "review": "Management keeps us regularly informed. Staff always welcoming and very helpful. We appreciate the entertainment as dad really enjoys it. The activities coordinator keeps the residents, carers and visitors smiling."
+  },
+  {
+    "name": "Rosalind G",
+    "relation": "Wife of Resident",
+    "date": "15 January 2018",
+    "rating": null,
+    "review": "I find the rapport between the carers and the residents excellent and cheerful atmosphere. The meals are of a high standard and nutritional. The entertainment is varied and a high standard."
+  },
+  {
+    "name": "Joy H",
+    "relation": "Friend of Resident",
+    "date": "15 January 2018",
+    "rating": null,
+    "review": "The New Grange offers a friendly, warm atmosphere. The residents are well looked after with good food and clean and tidy rooms. The most important thing as far as I am concerned is the excellent staff both nursing and entertainment staff. Always smiling and encouraging residents to take part and be motivated."
+  },
+  {
+    "name": "B D",
+    "relation": "Husband of Resident",
+    "date": "5 January 2018",
+    "rating": null,
+    "review": "Everyone seems very caring and helpful."
+  },
+  {
+    "name": "Pamela G",
+    "relation": "Friend of Resident",
+    "date": "5 January 2018",
+    "rating": null,
+    "review": "My friend was in your care for approximately 2 1/2 years. In that time you have been so supportive to his wife and family, such sad times to cope with. Thank you from a very close friend."
+  },
+  {
+    "name": "Sally W",
+    "relation": "Wife of Resident",
+    "date": "5 January 2018",
+    "rating": null,
+    "review": "My husband was in The New Grange for 2 1/2 years. He had serious anger issues but the staff were able to manage these and did so in a very competent way. The last eleven months of his life he was permanently in bed and although The New Grange is not a nursing home they nursed him until the end."
+  },
+  {
+    "name": "Roger D",
+    "relation": "Son of Resident",
+    "date": "22 December 2017",
+    "rating": null,
+    "review": "For me the most important thing is that the staff treat all of those in the care home with kindness, cheerfulness and dignity. In all of my visits, I am delighted to say that this is always my experience."
+  },
+  {
+    "name": "Edward C",
+    "relation": "Husband of Resident",
+    "date": "22 December 2017",
+    "rating": null,
+    "review": "I can't say enough about the New Grange, they have helped my wife through a very difficult time. I visit 2/3 times a week and find her clean, happy and engaging. The one activities almost every day which we join in together. The home itself is very clean and smart. The peace of mind knowing my wife is safe and happy means the world to me."
+  },
+  {
+    "name": "Penelope P",
+    "relation": "Daughter of Resident",
+    "date": "19 July 2017",
+    "rating": null,
+    "review": "Mum has been staying here for 6 weeks now and the change in her is remarkable! She is so happy and well cared for, \"she loves it\". Everyone knows her name and she thinks this is wonderful. Food is brilliant, staff are friendly and helpful. I'm so glad we found this care home. Thank you. There are daily activities to keep them entertained."
+  },
+  {
+    "name": "J D",
+    "relation": "Son of Resident",
+    "date": "5 July 2017",
+    "rating": null,
+    "review": "Very pleased with the home - best in town. My mother is very settled - anxiety free - happy, safe, content. Good bedrooms, good meals, lots of staff and all very responsive. Good entertainment and facilities."
+  },
+  {
+    "name": "David G",
+    "relation": "Power of Attorney of Resident",
+    "date": "5 July 2017",
+    "rating": null,
+    "review": "The management are caring. They treat residents as individuals and try to provide support appropriate to their needs. They also try to involve families and friends as much as possible and involve them in parties, outings and functions. The standard of hygiene, activities is excellent and in all respects we have seen our resident stabilise, settle and prosper from the care received."
+  },
+  {
+    "name": "Elaine P",
+    "relation": "Niece of Resident",
+    "date": "25 October 2016",
+    "rating": null,
+    "review": "I am very happy with the current care and welfare of my aunt at The New Grange Care Home."
+  },
+  {
+    "name": "Debbie A",
+    "relation": "Daughter of Resident",
+    "date": "2 August 2016",
+    "rating": null,
+    "review": "A well organised care home. Staff are attentive and show dignity towards the residents. Staff approachable."
+  },
+  {
+    "name": "R L",
+    "relation": "Son of Resident",
+    "date": "18 July 2016",
+    "rating": null,
+    "review": "The home provides excellent care in a pleasant environment- including attractive gardens. They make great efforts to welcome visitors at anytime and provide excellent entertainment and stimulation for residents. Staffing levels are good and the staff really care! If there ever is a problem then the management handle it, fix it and give feedback."
+  },
+  {
+    "name": "Ken W",
+    "relation": "Son of Resident",
+    "date": "18 July 2016",
+    "rating": null,
+    "review": "The level of care at New Grange is second to none. The staff are very attentive and always show the residents the utmost respect. The management team are very approachable and listen to any concerns or health issues, then quickly organise the appropriate action or response. Ideally the corridors could be wider but the original building does not lend itself to a quick fix, it would need major structural change."
+  }
+]

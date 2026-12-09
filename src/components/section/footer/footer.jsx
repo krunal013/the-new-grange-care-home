@@ -1,0 +1,185 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import HavenCare from "@/../public/assets/images/Brand/HavenCare.jpg";
+import {
+  Call02Icon,
+  LocationFavourite01Icon,
+  MailLove01Icon,
+} from "@hugeicons/core-free-icons/index";
+import { HugeiconsIcon } from "@hugeicons/react";
+import AutoMnaRating from "../../../../public/assets/images/Brand/Autumna.png";
+
+const Footer = () => {
+  return (
+    <footer className="bg-gradient-to-b from-purple-700 to-purple-900 text-white mt-10 m-3 py-12 rounded-xl">
+      <div className="max-w-7xl mx-auto px-6 lg:px-2">
+        {/* GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
+          {/* LEFT - BIG SECTION */}
+          <div className="md:col-span-5">
+            <Image
+              alt="Haven Care Logo"
+              src={HavenCare}
+              className="w-64 md:w-72 rounded-lg"
+            />
+
+            <div>
+              <Image
+                alt="Autumna Rating"
+                src={AutoMnaRating}
+                className="w-[80%] shadow-inner mt-4"
+              />
+            </div>
+
+            <p className="mt-6 text-lg md:text-xl text-purple-100 leading-relaxed max-w-md">
+  Excellence in dementia care, close to Worthing seafront. A safe, happy home where your loved one is cared for like family, and you can rest easy knowing they are in good hands.
+</p>
+
+            <div className="mt-8 flex flex-wrap gap-2 md:gap-4">
+              <Link
+                href="/contact-us"
+                className="bg-white text-purple-900 px-6 py-3 rounded-full font-semibold text-xs md:text-base hover:opacity-90 transition"
+              >
+                Book a Visit
+              </Link>
+
+              <Link
+                href="/contact-us"
+                className="border border-white px-6 py-3 rounded-full text-xs md:text-base hover:bg-white hover:text-purple-900 transition"
+              >
+                Make a Referral
+              </Link>
+            </div>
+          </div>
+
+          {/* MOBILE 2 COLUMN LINKS */}
+          <div className="grid grid-cols-2 gap-8 md:contents">
+            {/* QUICK LINKS */}
+            <div className="md:col-span-2">
+              <h4 className="text-base uppercase text-purple-200 mb-6 tracking-wider">
+                Quick Links
+              </h4>
+
+              <ul className="space-y-3 text-sm md:text-base text-purple-100">
+  <li>
+    <Link href="/">Home</Link>
+  </li>
+  <li>
+    <Link href="/about-us">About Us</Link>
+  </li>
+  <li>
+    <Link href="/our-care">Care Services</Link>
+  </li>
+  <li>
+    <Link href="/gallery">Gallery</Link>
+  </li>
+  <li>
+    <Link href="/contact-us">Contact</Link>
+  </li>
+  <li>
+    <Link href="/our-care-homes">Other Care Homes</Link>
+  </li>
+</ul>
+            </div>
+
+            {/* INFORMATION */}
+            <div className="md:col-span-2">
+              <h4 className="text-base uppercase text-purple-200 mb-6 tracking-wider">
+                Information
+              </h4>
+
+              <ul className="space-y-3 text-sm md:text-base text-purple-100">
+  <li>
+    <Link href="#">Dementia Care</Link>
+  </li>
+  <li>
+    <Link href="#">Residential Living</Link>
+  </li>
+  <li>
+    <Link href="#">Life at The New Grange</Link>
+  </li>
+  <li>
+    <Link href="#">Family Support</Link>
+  </li>
+</ul>
+            </div>
+          </div>
+
+          {/* CONTACT */}
+          <div className="md:col-span-3">
+            <h4 className="text-base uppercase text-purple-200 mb-6 tracking-wider">
+              Contact
+            </h4>
+
+            <div className="space-y-6 text-purple-100">
+              {/* LOCATION */}
+              <div className="flex gap-4 items-start">
+                <div className="flex items-center justify-center mt-1 shrink-0">
+                  <HugeiconsIcon icon={LocationFavourite01Icon} />
+                </div>
+
+                <div>
+                  <p className="text-sm text-purple-300">Location</p>
+
+                  <p className="text-base md:text-lg text-white leading-snug">
+                    10–16 Homefield Road, Worthing, West Sussex BN11 2HZ
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-white/10"></div>
+
+              {/* EMAIL */}
+              <div className="flex gap-4 items-start">
+                <div className="flex items-center justify-center mt-1 shrink-0">
+                  <HugeiconsIcon icon={MailLove01Icon} />
+                </div>
+
+                <div>
+                  <p className="text-sm text-purple-300">Email</p>
+
+                  <p className="text-sm md:text-lg text-white break-words">
+                    admin@thenewgrange-dementiacarehome.co.uk
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-white/10"></div>
+
+              {/* PHONE */}
+              <div className="flex gap-4 items-start">
+                <div className="flex items-center justify-center mt-1 shrink-0">
+                  <HugeiconsIcon icon={Call02Icon} />
+                </div>
+
+                <div>
+                  <p className="text-sm text-purple-300">Phone</p>
+
+                  <p className="text-base md:text-lg text-white font-semibold">
+                    01903 213 693
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* BOTTOM BAR */}
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-purple-200 text-sm">
+          <p className="text-center md:text-left">
+            © {new Date().getFullYear()} The New Grange
+          </p>
+
+          <div className="flex gap-6 mt-3 md:mt-0">
+            <Link href="/terms-conditions">Terms & Conditions</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
