@@ -91,7 +91,7 @@ const homeData = [
   },
 
   {
-    img: "/assets/IMG/INT/Props.webp",
+    img: "/assets/IMG/INT/BeechHouseTent.webp",
     title: "Colourful Artwork",
     subtitle: "Creative touches",
     quote: "Bright artwork adds personality and character to the home.",
@@ -148,11 +148,21 @@ const gardenData = [
     quote: "Thoughtfully designed paths and seating for enjoying the outdoors.",
   },
 
+  
+
   {
     img: "/assets/IMG/EXT/DroneShot.webp",
     title: "Aerial View",
     subtitle: "The New Grange grounds",
     quote: "A peaceful view of the home surrounded by greenery.",
+  },
+
+
+  {
+    img: "/assets/IMG/EXT/Home.webp",
+    title: "The New Grange Exterior",
+    subtitle: "A place to call home",
+    quote: "A familiar and welcoming setting from the moment you arrive.",
   },
 
   {
@@ -170,32 +180,18 @@ const gardenData = [
   },
 
   {
-    img: "/assets/IMG/EXT/Beech_house_Tent.webp",
-    title: "Outdoor Terrace",
-    subtitle: "Space to socialise",
-    quote: "A colourful outdoor space for fresh air, relaxation and conversation.",
-  },
-
-  {
-    img: "/assets/IMG/EXT/Home.webp",
-    title: "The New Grange Exterior",
-    subtitle: "A place to call home",
-    quote: "A familiar and welcoming setting from the moment you arrive.",
-  },
-
-  {
     img: "/assets/IMG/EXT/Tent_Far.webp",
     title: "Garden Seating",
     subtitle: "Enjoy the outdoors",
     quote: "A comfortable space to sit back, relax and enjoy the fresh air.",
   },
 
-  {
-    img: "/assets/IMG/EXT/Home2.webp",
-    title: "Welcoming Grounds",
-    subtitle: "Green and peaceful",
-    quote: "Beautiful outdoor surroundings created for peaceful everyday moments.",
-  },
+  // {
+  //   img: "/assets/IMG/EXT/Home2.webp",
+  //   title: "Welcoming Grounds",
+  //   subtitle: "Green and peaceful",
+  //   quote: "Beautiful outdoor surroundings created for peaceful everyday moments.",
+  // },
 ];
 
 const activitiesData = [
@@ -213,20 +209,6 @@ const activitiesData = [
   },
 
   {
-    img: "/assets/IMG/PEOPLE/C1.webp",
-    title: "Reading & Relaxing",
-    subtitle: "Quiet moments to enjoy",
-    quote: "A little time to read, relax and enjoy the moment.",
-  },
-
-  {
-    img: "/assets/IMG/PEOPLE/C2.webp",
-    title: "Reading Together",
-    subtitle: "Sharing quiet moments",
-    quote: "Familiar books and peaceful moments bring comfort.",
-  },
-
-  {
     img: "/assets/IMG/PEOPLE/Caretaker_with_resident.webp",
     title: "One-to-One Support",
     subtitle: "Personal care and attention",
@@ -237,21 +219,13 @@ const activitiesData = [
     img: "/assets/IMG/PEOPLE/Dance3.webp",
     title: "Community Together",
     subtitle: "Shared moments outdoors",
-    quote: "Enjoying fresh air, friendship and time together.",
-  },
-
-
-  {
-    img: "/assets/IMG/PEOPLE/C3.webp",
-    title: "Personal Care",
-    subtitle: "Gentle everyday support",
-    quote: "Respectful, reassuring care when it matters most.",
+    quote: "Enjoying memorable moments, friendship and time together.",
   },
 ];
 
 const diningData = [
   {
-    img: "/assets/IMG/FOOD/Food1.webp",
+    img: "/assets/IMG/INT/Dining4.webp",
     title: "Welcoming Dining Room",
     subtitle: "Comfortable and inviting",
     quote: "A warm setting for enjoyable shared meals.",
@@ -265,7 +239,7 @@ const diningData = [
   // },
 
   {
-    img: "/assets/IMG/FOOD/Food3.webp",
+    img: "/assets/IMG/INT/Dining.webp",
     title: "Bright Dining Space",
     subtitle: "Light and welcoming",
     quote: "A bright space to enjoy meals and time together.",
