@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const careData = [
   {
     title: "Who We Support",
-    desc: "We care for up to 48 people aged 65 and over who are living with dementia, offering 24-hour support that gently adapts as their needs change over time.",
+    desc: "We care for up to 48 people aged 65 and over who are living with dementia, offering 24-hour residential care. We do not provide nursing care, and work with external healthcare professionals when it is needed.",
     icon: "🧠",
   },
   {

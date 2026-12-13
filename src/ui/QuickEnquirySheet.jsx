@@ -1,19 +1,11 @@
 'use client'
 
-import TurnstileCaptcha from "@/components/common/TurnstileCaptcha"
+import EnquiryForm from "@/components/common/EnquiryForm"
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 
 export default function QuickEnquirySheet({ isOpen, setIsOpen }) {
   const [mounted, setMounted] = useState(false)
-
-  const [fullName, setFullName] = useState("")
-  const [email, setEmail] = useState("")
-  const [phone, setPhone] = useState("")
-  const [subject, setSubject] = useState("")
-  const [message, setMessage] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => {
     setMounted(true)
@@ -30,56 +22,6 @@ export default function QuickEnquirySheet({ isOpen, setIsOpen }) {
       document.body.style.overflow = "auto"
     }
   }, [isOpen])
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-
-    if (!fullName || !email || !phone) {
-      alert("Please fill in your name, email, and phone number.")
-      return
-    }
-
-    try {
-      setLoading(true)
-
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          formType: "home-hero",
-          fullName,
-          email,
-          phone,
-          subject,
-          message,
-          turnstileToken,
-        }),
-      })
-
-      const result = await response.json()
-
-      if (response.ok && result.success) {
-        alert("Thank you! Your enquiry has been received.")
-
-        setFullName("")
-        setEmail("")
-        setPhone("")
-        setSubject("")
-        setMessage("")
-
-        setIsOpen(false)
-      } else {
-        alert("Something went wrong. Please try again.")
-      }
-    } catch (error) {
-      console.error(error)
-      alert("Something went wrong. Please try again.")
-    } finally {
-      setLoading(false)
-    }
-  }
 
   if (!mounted) return null
 
@@ -110,61 +52,13 @@ export default function QuickEnquirySheet({ isOpen, setIsOpen }) {
             Quick Enquiry
           </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <input
-              type="text"
-              placeholder="Full Name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-3 rounded-xl"
-            />
-
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-3 rounded-xl"
-            />
-
-            <input
-              type="tel"
-              placeholder="Phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-3 rounded-xl"
-            />
-
-            <input
-              type="text"
-              placeholder="Subject"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="w-full border border-gray-300 p-3 rounded-xl"
-            />
-
-            <textarea
-              placeholder="Message"
-              rows={4}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full border border-gray-300 p-3 rounded-xl"
-            />
-            <TurnstileCaptcha
-              onVerify={(token) => setTurnstileToken(token)}
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full text-lg bg-linear-to-b from-purple-500 to-purple-800 text-white py-3 rounded-full disabled:opacity-60"
-            >
-              {loading ? "Sending..." : "Submit"}
-            </button>
-          </form>
+          <EnquiryForm
+            formType="home-hero"
+            inputClass="w-full bg-white border border-gray-300 p-3 rounded-xl"
+            buttonClass="w-full text-lg bg-linear-to-b from-purple-500 to-purple-800 text-white py-3 rounded-full disabled:opacity-60"
+            buttonLabel="Submit"
+            onSuccess={() => setIsOpen(false)}
+          />
         </div>
       </div>
     </>,

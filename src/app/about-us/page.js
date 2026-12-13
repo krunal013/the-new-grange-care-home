@@ -18,7 +18,7 @@ export const metadata = {
     "about The New Grange",
     "dementia care team Worthing",
     "experienced care staff West Sussex",
-    "family run care home Worthing",
+    "residential dementia care Worthing",
     "person-centred dementia care",
     "Haven Care Home Management",
     "care home Worthing",

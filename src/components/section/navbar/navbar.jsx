@@ -177,6 +177,7 @@ import Logo from "@/../public/assets/images/Brand/butterfly.png";
 import Link from "next/link";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons/index";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
 
 const NAV_LINKS = [
   { label: "About Us", href: "/about-us" },
@@ -531,7 +532,7 @@ export default function ExpandableHeader() {
             }}
           >
             <Link
-              href="/contact-us"
+              href={BOOK_VISIT_URL}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -566,7 +567,7 @@ export default function ExpandableHeader() {
                   "linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)";
               }}
             >
-              Make a Referral <HugeiconsIcon size={18} icon={ArrowRight02Icon} />
+              Book a Visit <HugeiconsIcon size={18} icon={ArrowRight02Icon} />
             </Link>
           </div>
         </div>
@@ -762,7 +763,7 @@ export default function ExpandableHeader() {
 
           {/* CTA block */}
           <Link
-            href="/contact-us"
+            href={BOOK_VISIT_URL}
             onClick={() => setOpen(false)}
             style={{
               display: "flex",
@@ -787,7 +788,7 @@ export default function ExpandableHeader() {
             <p
               style={{ color: "#fff", fontWeight: 700, fontSize: 16, margin: 0 }}
             >
-              Start a Care Inquiry
+              Book a Visit
             </p>
             <p
               style={{
@@ -796,8 +797,31 @@ export default function ExpandableHeader() {
                 margin: 0,
               }}
             >
-              We're here to help you find the right care
+              Come and meet us and see the home for yourself
             </p>
+          </Link>
+
+          <div className="mt-3 grid grid-cols-2 gap-3 text-center text-sm font-semibold">
+            <Link
+              href={CHECK_AVAILABILITY_URL}
+              onClick={() => setOpen(false)}
+              className="rounded-2xl border border-purple-300 px-3 py-3 text-purple-700"
+            >
+              Check Availability
+            </Link>
+            <a
+              href={PHONE_HREF}
+              className="rounded-2xl border border-purple-300 px-3 py-3 text-purple-700"
+            >
+              Call {PHONE_DISPLAY}
+            </a>
+          </div>
+          <Link
+            href={REFERRAL_URL}
+            onClick={() => setOpen(false)}
+            className="mt-4 block text-center text-sm font-medium text-gray-600 underline"
+          >
+            Healthcare professional? Make a Referral
           </Link>
         </div>
       </div>

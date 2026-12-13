@@ -8,6 +8,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { TiStarFullOutline } from "react-icons/ti";
 import { MdReviews } from "react-icons/md";
 import Link from "next/link";
+import { CAREHOME_SUBMIT_URL } from "@/lib/site";
 
 
 function Testimonial() {
@@ -31,7 +32,7 @@ useEffect(() => {
       {/* Source Tag */}
       <div className="mb-6">
         <span className="inline-block text-xs text-purple-700 font-medium bg-purple-100 px-4 py-1 rounded-full">
-          What Families Say About New Grange
+          What Families Say About The New Grange
         </span>
       </div>
 
@@ -40,7 +41,7 @@ useEffect(() => {
         <div>
           <h2 className="text-4xl md:text-5xl font-semibold leading-tight text-[#1a1a1a]">
             Trusted by Families <br />
-            <span className="text-purple-600">Across Binfield and Bracknell</span>
+            <span className="text-purple-600">Across Worthing and West Sussex</span>
           </h2>
 
           {/* Stats */}
@@ -72,7 +73,7 @@ useEffect(() => {
 
         <Link
           className="hidden md:block"
-          href="https://www.carehome.co.uk/review-submit/2895"
+          href={CAREHOME_SUBMIT_URL}
         >
           <button className="bg-purple-600 text-white cursor-pointer active:scale-95 flex gap-2 items-center px-5 py-3 rounded-full text-xl font-medium hover:bg-purple-700 transition-all duration-300">
             Write a Review <HugeiconsIcon icon={PencilEdit02Icon} />
@@ -162,7 +163,7 @@ useEffect(() => {
       </div>
       <Link
         className="block md:hidden pt-5"
-        href="https://www.carehome.co.uk/review-submit/2895"
+        href={CAREHOME_SUBMIT_URL}
       >
         <button className="bg-purple-600 text-white cursor-pointer active:scale-95 w-full flex mx-auto gap-2 items-center justify-center px-5 py-3 rounded-full text-xl font-medium hover:bg-purple-700 transition-all duration-300">
           Write a Review <HugeiconsIcon icon={PencilEdit02Icon} />

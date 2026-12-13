@@ -9,6 +9,7 @@ import Three from "../../../public/assets/IMG/EXT/Garden2.webp";
 import Four from "../../../public/assets/IMG/EXT/Tables_Garden.webp";
 import Five from "../../../public/assets/IMG/EXT/DroneShot.webp";
 import Link from "next/link";
+import { BOOK_VISIT_URL } from "@/lib/site";
 
 const images = [AboutImg, Two, Three, Four, Five];
 
@@ -41,8 +42,8 @@ function AboutHeroSplit() {
           </p>
 
           <div className="mt-7 flex gap-4 flex-wrap">
-            <Link href={"/contact-us"} className="bg-black cusrsor-pointer active:scale-95 text-white px-6 py-3 rounded-full text-md font-medium hover:bg-gray-800 transition">
-              Arrange a Visit
+            <Link href={BOOK_VISIT_URL} className="bg-black cusrsor-pointer active:scale-95 text-white px-6 py-3 rounded-full text-md font-medium hover:bg-gray-800 transition">
+              Book a Visit
             </Link>
 
             <Link href={"/facilities"} className="border cusrsor-pointer active:scale-95 border-gray-300 px-6 py-3 rounded-full text-md font-medium hover:bg-gray-100 transition">

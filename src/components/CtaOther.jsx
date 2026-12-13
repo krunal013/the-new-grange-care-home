@@ -13,6 +13,7 @@ import {
 } from "@hugeicons/core-free-icons/index";
 
 import Link from "next/link";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import Image from "next/image";
 
 import Bg from "../../public/assets/IMG/EXT/Bus_Stop_Far.webp";
@@ -82,17 +83,26 @@ export default function CtaOther() {
             <div className="mt-8 flex justify-center gap-4 flex-wrap">
 
               <Link
-                href="/contact-us"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#5b3fa3] text-sm sm:text-base font-medium transition-all duration-300 hover:bg-purple-100 hover:scale-[1.03]"
+                href={BOOK_VISIT_URL}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#5b3fa3] text-sm sm:text-base font-semibold transition-all duration-300 hover:bg-purple-100 hover:scale-[1.03]"
               >
-                Make a call
-
-                <HugeiconsIcon
-                  icon={Call02Icon}
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
+                Book a Visit
               </Link>
+
+              <Link
+                href={CHECK_AVAILABILITY_URL}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm sm:text-base font-medium transition-all duration-300 hover:bg-white hover:text-[#5b3fa3] hover:scale-[1.03]"
+              >
+                Check Availability
+              </Link>
+
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm sm:text-base font-medium transition-all duration-300 hover:bg-white hover:text-[#5b3fa3] hover:scale-[1.03]"
+              >
+                <HugeiconsIcon icon={Call02Icon} size={18} />
+                Call {PHONE_DISPLAY}
+              </a>
 
               <Link
                 href="/"

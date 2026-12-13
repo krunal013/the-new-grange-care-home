@@ -32,7 +32,7 @@ function SafeEnvironment() {
           </h2>
 
           <p className="mt-4 text-[#5b4b7a] text-sm sm:text-base leading-relaxed">
-            From personalised bedrooms with nurse call systems to cosy lounges, a Hydration Station, a hair salon and our secluded, secure garden, The New Grange is designed to feel calm, familiar and safe, so your loved one can simply relax and be themselves.
+            From personalised bedrooms with a resident call bell system to cosy lounges, a Hydration Station, a hair salon and our secluded, secure garden, The New Grange is designed to feel calm, familiar and safe, so your loved one can simply relax and be themselves.
           </p>
         </div>
       </div>

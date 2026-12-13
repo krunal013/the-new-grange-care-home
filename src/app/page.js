@@ -6,6 +6,7 @@ import BrochureSection from "@/components/Home/BrochureSection";
 import Reviewd from "@/components/Home/Reviewd";
 import FAQPage from "@/components/Home/FAQPage";
 import Herov2 from "@/components/Home/Herov2";
+import CqcBanner from "@/components/Home/CqcBanner";
 import CtaOther from "@/components/CtaOther";
 import Managersection from "@/components/Home/Managersection";
 import Testimonial from "@/components/about/Testimonial";
@@ -54,6 +55,7 @@ export default function Home() {
   <>
   <section className="bg-[#fafaf7] overflow-hidden mx-auto">
       <Herov2/>
+      <CqcBanner/>
       <IntroductionSection/>
       <Managersection/>
       <CareSection/>

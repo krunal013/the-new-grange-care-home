@@ -1,5 +1,6 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { Fragment, useState, useEffect, useRef } from 'react'
+import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/site'
 
 const useFadeUp = (threshold = 0.12) => {
   const ref = useRef(null)
@@ -52,6 +53,10 @@ const faqs = [
     a: "The New Grange is a residential dementia care home providing 24-hour care for up to 48 people aged 65 and over who are living with dementia. Every resident is supported with patience, dignity and a care plan built around who they are.",
   },
   {
+    q: "Do you provide nursing care?",
+    a: "No. We provide residential dementia care rather than nursing care. Our team supports residents with daily life and personal care around the clock, and we work with external healthcare professionals when a resident needs medical or nursing support.",
+  },
+  {
     q: "Can residents personalise their rooms?",
     a: "Yes, and we really encourage it. Each room comes furnished with a bed, wardrobe, armchair, chest of drawers and bedside cabinet, but photographs, ornaments and favourite things from home help your loved one feel settled. Coloured doors and personalised nameplates also help residents find their own room.",
   },
@@ -73,7 +78,11 @@ const faqs = [
   },
   {
     q: "What activities do residents take part in?",
-    a: "Jennie, our Activities Coordinator, runs a varied weekly programme including arts and crafts, exercise, reminiscence sessions, singing and dancing with visiting entertainers, garden parties and BBQs, plus TNG On Tour minibus trips to places like Amberley Museum, Swanbourne Lake and Brighton.",
+    a: "Nirali Patel, our Activities Coordinator, and the team bring a varied weekly programme including ballroom dancing, drumming, arts and crafts, flower arranging, exercise, reminiscence sessions, singing and dancing with visiting entertainers, garden parties and BBQs, plus TNG On Tour minibus trips to places like Amberley Museum, Swanbourne Lake and Brighton.",
+  },
+  {
+    q: "What happens when we first get in touch?",
+    a: "You can start with an informal conversation, visit the home, arrange an assessment, or discuss funding and admission arrangements. Take it at your own pace. You can call us on 01903 213 693 to talk it through.",
   },
   {
     q: "How can I arrange a visit or check availability?",
@@ -215,7 +224,16 @@ function FAQItem({ item, isOpen, onClick }) {
       >
         <div className="overflow-hidden">
           <p className="px-6 pb-6 text-[#5b4b7a] text-[16px] leading-[1.8]">
-            {item.a}
+            {item.a.split(PHONE_DISPLAY).map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <a href={PHONE_HREF} className="font-medium text-[#7c3aed] underline">
+                    {PHONE_DISPLAY}
+                  </a>
+                )}
+                {part}
+              </Fragment>
+            ))}
           </p>
         </div>
       </div>

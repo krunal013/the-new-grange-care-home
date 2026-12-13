@@ -5,54 +5,98 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 // === DATA ===
+// To add a photo: put the file in public/assets/IMG and add a line with one of the
+// categories below. A category with no photos yet is hidden automatically.
+// `tall: true` gives a portrait photo a tall tile so faces are not cropped.
 const images = [
-  // === INTERIOR ===
-  { src: "/assets/IMG/INT/Bathroom.webp", category: "Interior", quote: "A clean and accessible bathroom designed with comfort and safety in mind" },
-  { src: "/assets/IMG/INT/Bedroom_Door.webp", category: "Interior", quote: "Personalised bedroom doors to help residents feel at home" },
-  { src: "/assets/IMG/INT/BeechHouseTent.webp", category: "Interior", quote: "A colourful space for celebrations and events" },
-  { src: "/assets/IMG/INT/BooksPotrait.webp", category: "Interior", quote: "A cosy corner filled with books and familiar touches" },
-  { src: "/assets/IMG/INT/Dining.webp", category: "Interior", quote: "A bright dining space where residents can enjoy meals together" },
-  { src: "/assets/IMG/INT/Dining2.webp", category: "Interior", quote: "A spacious dining area designed for relaxed meals" },
-  { src: "/assets/IMG/INT/Dining3.webp", category: "Interior", quote: "A welcoming dining room prepared for mealtimes" },
-  { src: "/assets/IMG/INT/Dining4.webp", category: "Interior", quote: "Tables set for enjoyable shared meals" },
-  { src: "/assets/IMG/INT/Diningzoomed.webp", category: "Interior", quote: "Thoughtfully laid tables in our dining room" },
-  { src: "/assets/IMG/INT/HairSaloon.webp", category: "Interior", quote: "Our in-house hair salon for a little pampering" },
-  { src: "/assets/IMG/INT/Hall_activity.webp", category: "Interior", quote: "A bright hall for activities and gatherings" },
-  { src: "/assets/IMG/INT/Lobby.webp", category: "Interior", quote: "A bright and welcoming entrance lobby" },
-  { src: "/assets/IMG/INT/Lounge.webp", category: "Interior", quote: "A comfortable lounge for relaxing together" },
-  { src: "/assets/IMG/INT/Lounge2.webp", category: "Interior", quote: "A cosy lounge with a warm, homely feel" },
-  { src: "/assets/IMG/INT/Lounge3.webp", category: "Interior", quote: "A peaceful lounge for quiet moments" },
-  { src: "/assets/IMG/INT/Props.webp", category: "Interior", quote: "Familiar objects and colourful touches around the home" },
-  { src: "/assets/IMG/INT/Room.webp", category: "Interior", quote: "A bright and welcoming bedroom with a warm, homely feel" },
-  { src: "/assets/IMG/INT/Room2.webp", category: "Interior", quote: "A comfortable bedroom designed with warmth and personality" },
-  { src: "/assets/IMG/INT/Room3.webp", category: "Interior", quote: "A peaceful bedroom offering comfort, privacy and natural light" },
-  { src: "/assets/IMG/INT/Room4.webp", category: "Interior", quote: "A welcoming bedroom with plenty of natural light" },
-  { src: "/assets/IMG/INT/Room5.webp", category: "Interior", quote: "A bright and peaceful bedroom" },
-  { src: "/assets/IMG/INT/Room6.webp", category: "Interior", quote: "A cosy bedroom with personal touches" },
-  { src: "/assets/IMG/INT/Room7.webp", category: "Interior", quote: "A calm and comfortable bedroom" },
-  { src: "/assets/IMG/INT/RoomSofa.webp", category: "Interior", quote: "A bedroom with a comfortable seating area" },
-  { src: "/assets/IMG/INT/Room_chairs.webp", category: "Interior", quote: "Comfortable seating for visits with family" },
-  { src: "/assets/IMG/INT/Saloon.webp", category: "Interior", quote: "A relaxing salon space for residents" },
-  // === FOOD ===
-  { src: "/assets/IMG/FOOD/Food1.webp", category: "Food", quote: "Freshly prepared, home-cooked meals" },
-  { src: "/assets/IMG/FOOD/Food2.webp", category: "Food", quote: "Nutritious meals prepared with care" },
-  { src: "/assets/IMG/FOOD/Food3.webp", category: "Food", quote: "Tasty dishes for every resident to enjoy" },
-  { src: "/assets/IMG/FOOD/Food4.webp", category: "Food", quote: "Home-cooked food served with a smile" },
-  // === EXTERIOR ===
-  { src: "/assets/IMG/EXT/Beech_house_Tent.webp", category: "Exterior", quote: "An outdoor marquee for gatherings and celebrations" },
-  { src: "/assets/IMG/EXT/Bus_Stop.webp", category: "Exterior", quote: "A charming garden bus stop full of character" },
-  { src: "/assets/IMG/EXT/Bus_Stop_Far.webp", category: "Exterior", quote: "Our garden bus stop set among the grounds" },
-  { src: "/assets/IMG/EXT/Droe_shot_far.webp", category: "Exterior", quote: "A beautiful overhead view of the home's grounds" },
-  { src: "/assets/IMG/EXT/DroneShot.webp", category: "Exterior", quote: "Aerial views of The New Grange and its surroundings" },
-  { src: "/assets/IMG/EXT/Garden.webp", category: "Exterior", quote: "Beautiful gardens with peaceful spaces to enjoy" },
-  { src: "/assets/IMG/EXT/Garden2.webp", category: "Exterior", quote: "Well-kept gardens for gentle outdoor strolls" },
-  { src: "/assets/IMG/EXT/Home.webp", category: "Exterior", quote: "A welcoming view of The New Grange" },
-  { src: "/assets/IMG/EXT/Home2.webp", category: "Exterior", quote: "A charming home with a warm first impression" },
-  { src: "/assets/IMG/EXT/Tables_Garden.webp", category: "Exterior", quote: "Garden seating for relaxed outdoor moments" },
-  { src: "/assets/IMG/EXT/Tent_Far.webp", category: "Exterior", quote: "Open grounds ready for outdoor events" },
+  // === BEDROOMS ===
+  { src: "/assets/IMG/INT/Room5.webp", category: "Bedrooms", quote: "A bright bedroom with space to sit and relax" },
+  { src: "/assets/IMG/INT/Room2.webp", category: "Bedrooms", quote: "A comfortable bedroom with personal touches" },
+  { src: "/assets/IMG/INT/Room6.webp", category: "Bedrooms", quote: "A cosy bedroom with a favourite armchair" },
+  { src: "/assets/IMG/INT/Bedroom_Door.webp", category: "Bedrooms", quote: "Colourful front-door style bedroom doors are easy to recognise" },
+  { src: "/assets/IMG/INT/Room7.webp", category: "Bedrooms", quote: "A warm and colourful bedroom" },
+  { src: "/assets/IMG/INT/Room4.webp", category: "Bedrooms", quote: "A bedroom filled with natural light" },
+  { src: "/assets/IMG/INT/Room.webp", category: "Bedrooms", quote: "Photos and treasured belongings make a room feel like home" },
+  { src: "/assets/IMG/INT/RoomSofa.webp", category: "Bedrooms", quote: "A comfortable spot by the window" },
+  { src: "/assets/IMG/INT/Room3.webp", category: "Bedrooms", quote: "Space for family photographs and favourite things" },
+  { src: "/assets/IMG/INT/Room_chairs.webp", category: "Bedrooms", quote: "Comfortable seating for visits with family" },
+  // === OUR HOME ===
+  { src: "/assets/IMG/INT/Lounge3.webp", category: "Our Home", quote: "A comfortable lounge for relaxing together" },
+  { src: "/assets/IMG/INT/Lounge.webp", category: "Our Home", quote: "Cosy armchairs in our lounge" },
+  { src: "/assets/IMG/INT/Lobby.webp", category: "Our Home", quote: "Coloured doors help residents find their way" },
+  { src: "/assets/IMG/INT/HairSaloon.webp", category: "Our Home", quote: "A little pampering in our hairdressing salon" },
+  { src: "/assets/IMG/INT/Saloon.webp", category: "Our Home", quote: "Our in-house hairdressing salon" },
+  { src: "/assets/IMG/INT/Props.webp", category: "Our Home", quote: "Salon products ready for a pampering session" },
+  { src: "/assets/IMG/INT/Lounge2.webp", category: "Our Home", quote: "A bright lounge with plenty of seating" },
+  { src: "/assets/IMG/INT/Bathroom.webp", category: "Our Home", quote: "An accessible bathroom designed for comfort and safety" },
+  { src: "/assets/IMG/PEOPLE/Care_Taker_Group.webp", category: "Our Home", quote: "The New Grange team" },
+  // === DINING ===
+  { src: "/assets/IMG/INT/Dining4.webp", category: "Dining", quote: "Our bright and welcoming dining room" },
+  { src: "/assets/IMG/FOOD/Food1.webp", category: "Dining", quote: "Freshly prepared, home-cooked meals" },
+  { src: "/assets/IMG/INT/Diningzoomed.webp", category: "Dining", quote: "Fresh flowers on the table" },
+  { src: "/assets/IMG/FOOD/Food3.webp", category: "Dining", quote: "A home-cooked lunch" },
+  { src: "/assets/IMG/INT/Dining.webp", category: "Dining", quote: "A spacious dining room for shared mealtimes" },
+  { src: "/assets/IMG/INT/Dining2.webp", category: "Dining", quote: "Tables set and ready" },
+  { src: "/assets/IMG/FOOD/Food4.webp", category: "Dining", quote: "Served with plenty of vegetables" },
+  { src: "/assets/IMG/INT/Dining3.webp", category: "Dining", quote: "A sunny corner of the dining room" },
+  { src: "/assets/IMG/FOOD/Food2.webp", category: "Dining", quote: "Cooked fresh in our own kitchen" },
+  // === REMINISCENCE ===
+  { src: "/assets/IMG/INT/BooksPotrait.webp", category: "Reminiscence", quote: "Familiar objects in our Reminiscence Room" },
+  // === ACTIVITIES ===
+  { src: "/assets/IMG/PEOPLE/Dance2.webp", category: "Activities", quote: "Ballroom dancing with our visiting dancers" },
+  { src: "/assets/images/ExtraImages/R_P_W_sticks.webp", category: "Activities", quote: "Weekly drumming, full of rhythm and laughter", tall: true },
+  { src: "/assets/images/ExtraImages/Dance_with_redidents.webp", category: "Activities", quote: "An Elvis tribute gets everyone up and dancing" },
+  { src: "/assets/images/ExtraImages/Resident_with_Dogs.webp", category: "Activities", quote: "A visit from a four-legged friend", tall: true },
+  { src: "/assets/images/ExtraImages/R_In_Bus.webp", category: "Activities", quote: "Off on a day out in our minibus" },
+  { src: "/assets/IMG/PEOPLE/Dance4.webp", category: "Activities", quote: "Enjoying a dance together" },
+  { src: "/assets/IMG/PEOPLE/Resident_Guesture.webp", category: "Activities", quote: "A big thumbs up" },
+  { src: "/assets/images/ExtraImages/D_W_R_4.webp", category: "Activities", quote: "Sharing a dance and a smile", tall: true },
+  { src: "/assets/images/ExtraImages/R_P_Games.webp", category: "Activities", quote: "Solving a puzzle together" },
+  { src: "/assets/images/ExtraImages/Resident_enjoy_Drink.webp", category: "Activities", quote: "A cold drink and good company in the garden", tall: true },
+  { src: "/assets/IMG/INT/Hall_activity.webp", category: "Activities", quote: "Ballroom dancing in our active lounge" },
+  { src: "/assets/IMG/PEOPLE/Dance5.webp", category: "Activities", quote: "Everyone can join in, in their own way" },
+  { src: "/assets/images/ExtraImages/R_Doing_activity.webp", category: "Activities", quote: "A helping hand at drumming", tall: true },
+  { src: "/assets/images/ExtraImages/Resident_In_Fair.webp", category: "Activities", quote: "All aboard the carousel on a day out" },
+  { src: "/assets/images/ExtraImages/Resident_playing_games.webp", category: "Activities", quote: "A quiet game of dominoes", tall: true },
+  { src: "/assets/IMG/PEOPLE/C_W_R.webp", category: "Activities", quote: "Friendship and connection" },
+  { src: "/assets/IMG/PEOPLE/Dance.webp", category: "Activities", quote: "Taking to the floor" },
+  { src: "/assets/images/ExtraImages/D_W_R_2.webp", category: "Activities", quote: "Dancing to live music", tall: true },
+  { src: "/assets/images/ExtraImages/R_P_Games_2.webp", category: "Activities", quote: "A kickabout in the garden", tall: true },
+  { src: "/assets/IMG/PEOPLE/Dance6.webp", category: "Activities", quote: "Our visiting dancers perform" },
+  { src: "/assets/IMG/PEOPLE/Caretaker_with_resident.webp", category: "Activities", quote: "A walk and a laugh together" },
+  { src: "/assets/IMG/PEOPLE/Dance3.webp", category: "Activities", quote: "Sharing a moment" },
+  { src: "/assets/images/ExtraImages/Resident_Dancing.webp", category: "Activities", quote: "A favourite song and a dance partner", tall: true },
+  { src: "/assets/images/ExtraImages/R_W_Dogs.webp", category: "Activities", quote: "Time with our visiting dog", tall: true },
+  // === CELEBRATIONS ===
+  { src: "/assets/images/ExtraImages/D_W_R_3.webp", category: "Celebrations", quote: "Dancing by the Christmas tree", tall: true },
+  // === OUTDOOR SPACES ===
+  { src: "/assets/IMG/EXT/Tent_Far.webp", category: "Outdoor Spaces", quote: "Our Beach House, decorated with help from our residents" },
+  { src: "/assets/IMG/EXT/Bus_Stop.webp", category: "Outdoor Spaces", quote: "Our garden bus stop, built and painted with our residents" },
+  { src: "/assets/IMG/EXT/Garden2.webp", category: "Outdoor Spaces", quote: "Our large, secure garden" },
+  { src: "/assets/IMG/EXT/Beech_house_Tent.webp", category: "Outdoor Spaces", quote: "Inside our Beach House" },
+  { src: "/assets/IMG/EXT/Tables_Garden.webp", category: "Outdoor Spaces", quote: "The decking area overlooking the garden" },
+  { src: "/assets/IMG/EXT/Home.webp", category: "Outdoor Spaces", quote: "The New Grange, Homefield Road" },
+  { src: "/assets/IMG/EXT/Garden.webp", category: "Outdoor Spaces", quote: "Garden path and seating" },
+  { src: "/assets/IMG/EXT/Bus_Stop_Far.webp", category: "Outdoor Spaces", quote: "The bus stop under the trees" },
+  { src: "/assets/IMG/EXT/Home2.webp", category: "Outdoor Spaces", quote: "A warm welcome awaits" },
+  { src: "/assets/IMG/EXT/DroneShot.webp", category: "Outdoor Spaces", quote: "The New Grange from above" },
+  { src: "/assets/IMG/EXT/Droe_shot_far.webp", category: "Outdoor Spaces", quote: "Our place in Worthing" },
 ];
 
-const categories = ["All", "Interior", "Exterior", "Food"];
+const CATEGORY_ORDER = [
+  "Bedrooms",
+  "Our Home",
+  "Dining",
+  "Reminiscence",
+  "Activities",
+  "Celebrations",
+  "Outdoor Spaces",
+];
+
+const categories = [
+  "All",
+  ...CATEGORY_ORDER.filter((cat) => images.some((img) => img.category === cat)),
+];
 
 // === Bento layout: repeating 10-tile pattern of mixed sizes (lg = 4 columns) ===
 const BENTO = [
@@ -68,11 +112,27 @@ const BENTO = [
   "",
 ];
 
+const TALL = "row-span-2";
+const BIG = BENTO[0];
+const PEOPLE = ["Activities", "Celebrations"];
+
+// Wide and tall tiles cut heads off landscape photos of people, so those only use
+// the standard or big tile. Portrait photos get a tall tile; the rest follow BENTO.
+function withTiles(list) {
+  let people = 0;
+  let other = 0;
+  return list.map((img) => {
+    if (img.tall) return { ...img, tile: TALL };
+    if (PEOPLE.includes(img.category)) return { ...img, tile: people++ % 7 === 0 ? BIG : "" };
+    return { ...img, tile: BENTO[other++ % BENTO.length] };
+  });
+}
+
 // === Single image card ===
 const ImageCard = React.memo(function ImageCard({ img, index }) {
   return (
     <figure
-      className={`group relative overflow-hidden rounded-2xl bg-purple-100 shadow-md ${BENTO[index % BENTO.length]}`}
+      className={`group relative overflow-hidden rounded-2xl bg-purple-100 shadow-md ${img.tile}`}
     >
       <Image
         src={img.src}
@@ -96,8 +156,9 @@ function Imgallary() {
   const [active, setActive] = useState("All");
 
   const filteredImages = useMemo(() => {
-    if (active === "All") return images;
-    return images.filter((img) => img.category === active);
+    return withTiles(
+      active === "All" ? images : images.filter((img) => img.category === active),
+    );
   }, [active]);
 
   return (

@@ -4,7 +4,6 @@ import CareApproach from '@/components/services/CareApproach';
 import CareCards from '@/components/services/CareCards';
 import CareServicesSection from '@/components/services/CareServicesSection'
 import CareTeam from '@/components/services/CareTeam';
-import Famileo from '@/components/services/Famileo';
 import SafeEnvironment from '@/components/services/SafeEnvironment';
 import ServiceCta from '@/components/services/ServiceCta';
 
@@ -75,7 +74,6 @@ const page = () => {
    <CareServicesSection/>
    <CareApproach/>
    <SafeEnvironment/>
-   <Famileo/>
    <CareTeam/>
    <CtaOther/>
    </div>

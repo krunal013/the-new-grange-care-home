@@ -59,8 +59,8 @@ function Team() {
         },
         {
           src: "/assets/IMG/PEOPLE/C3.webp",
-          name: "Tracey Flett",
-          designation: "Administrator",
+          name: "Debora Scott",
+          designation: "Senior Carer",
         },
       ],
     },
@@ -68,19 +68,19 @@ function Team() {
       id: "care",
       title: "Familiar Faces, Every Single Day",
       desc1:
-        "From Jennie's lively activities programme to Barry's home-cooked meals, every member of our team plays a part in making each day comfortable, interesting and full of small joys.",
+        "From a lively activities programme to Barry's home-cooked meals, every member of our team plays a part in making each day comfortable, interesting and full of small joys.",
       desc2:
         "Because we have worked together for so long, we notice the little things: a favourite song, a preferred cup of tea, a change in mood, and we always keep families in the loop.",
       images: [
         {
-          src: "/assets/IMG/PEOPLE/C6.webp",
-          name: "Jennie",
-          designation: "Activities Coordinator",
+          src: "/assets/IMG/PEOPLE/C5.webp",
+          name: "Nicola York",
+          designation: "Head Housekeeper",
         },
         {
           src: "/assets/IMG/PEOPLE/C7.webp",
-          name: "Barry",
-          designation: "Chef",
+          name: "Nisha Gurung",
+          designation: "Care Assistant",
         },
       ],
     },
@@ -122,7 +122,8 @@ function Team() {
                       src={block.images[0].src}
                       alt={block.images[0].name}
                       fill
-                      className="object-cover"
+                      sizes="260px"
+                      className="object-cover object-[50%_12%]"
                     />
                   </div>
                   <div className="text-center">
@@ -142,7 +143,8 @@ function Team() {
                       src={block.images[1].src}
                       alt={block.images[1].name}
                       fill
-                      className="object-cover"
+                      sizes="260px"
+                      className="object-cover object-[50%_12%]"
                     />
                   </div>
                   <div className="text-center">

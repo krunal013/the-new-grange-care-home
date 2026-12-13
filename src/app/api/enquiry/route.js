@@ -5,18 +5,36 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req) {
   try {
-const {
-  formType,
-  fullName,
-  email,
-  phone,
-  subject,
-  residentName,
-  careType,
-  moveInTime,
-  message,
-  turnstileToken,
-} = await req.json();
+const { turnstileToken, ...fields } = await req.json();
+
+// Escape everything typed by visitors before it goes into the email HTML.
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .trim()
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const formType = escapeHtml(fields.formType);
+const fullName = escapeHtml(fields.fullName);
+const email = escapeHtml(fields.email);
+const phone = escapeHtml(fields.phone);
+const preferredContact = escapeHtml(fields.preferredContact);
+const reason = escapeHtml(fields.reason);
+const message = escapeHtml(fields.message);
+
+if (!fullName || (!email && !phone)) {
+  return Response.json(
+    {
+      success: false,
+      message: "Please give your name and a phone number or email address.",
+    },
+    {
+      status: 400,
+    }
+  );
+}
 
 // Verify Cloudflare Turnstile
 
@@ -72,7 +90,7 @@ switch (formType) {
     break;
 
   case "about-page":
-    enquirySubject = "New Enquiry - Received from Home Page";
+    enquirySubject = "New Enquiry - Received from About Page";
     break;
 
   case "contact-page":
@@ -84,7 +102,7 @@ switch (formType) {
 }
 
 // Email 1 - Website enquiry
-await resend.emails.send({
+const { error } = await resend.emails.send({
   from: "The New Grange <website@thenewgrange-dementiacarehome.co.uk>",
   // to: ["krunalmistry13000@gmail.com"],
   to: ["admin@thenewgrange-dementiacarehome.co.uk"],
@@ -140,28 +158,16 @@ await resend.emails.send({
               <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${phone}</td>
             </tr>` : ""}
 
-            ${subject ? `
+            ${preferredContact ? `
             <tr>
-              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#fbf8ff;">Subject</td>
-              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#fbf8ff;">${subject}</td>
+              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#fbf8ff;">Preferred Contact</td>
+              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#fbf8ff;">${preferredContact}</td>
             </tr>` : ""}
 
-            ${residentName ? `
+            ${reason ? `
             <tr>
-              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#ffffff;">Resident Name</td>
-              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${residentName}</td>
-            </tr>` : ""}
-
-            ${careType ? `
-            <tr>
-              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#fbf8ff;">Care Type</td>
-              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#fbf8ff;">${careType}</td>
-            </tr>` : ""}
-
-            ${moveInTime ? `
-            <tr>
-              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#ffffff;">Move Timeline</td>
-              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${moveInTime}</td>
+              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#ffffff;">Reason for Enquiry</td>
+              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${reason}</td>
             </tr>` : ""}
 
             ${message ? `
@@ -176,15 +182,19 @@ await resend.emails.send({
 
       <!-- Footer -->
       <div style="border-top:1px solid #ede9f6;padding:20px 40px;background:#ffffff;">
-        <p style="color:#9ca3af;font-size:11px;font-family:Arial,sans-serif;margin:0;">This is an automated notification from the The New Grange website. Please do not reply to this email.</p>
+        <p style="color:#9ca3af;font-size:11px;font-family:Arial,sans-serif;margin:0;">This is an automated notification from The New Grange website. Please do not reply to this email.</p>
       </div>
 
     </div>
   `,
 });
 
-// Email 2 - Thank You Email
-await resend.emails.send({
+// Resend reports failures in `error` instead of throwing, so check it or the
+// visitor would be thanked for an enquiry nobody received.
+if (error) throw new Error(error.message);
+
+// Email 2 - Thank You Email (only possible when an email address was given)
+if (email) await resend.emails.send({
    from: "The New Grange <website@thenewgrange-dementiacarehome.co.uk>",
   to: [email],
   subject:

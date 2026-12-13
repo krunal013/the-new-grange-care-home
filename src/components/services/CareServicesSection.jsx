@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 
-import Dem from '../../../public/assets/images/Home/B1.webp'
-import Res from '../../../public/assets/images/Home/B2.webp'
-import Sup from '../../../public/assets/images/Home/B3.webp'
+import Dem from '../../../public/assets/IMG/INT/Room6.webp'
+import Res from '../../../public/assets/images/ExtraImages/D_W_R_4.webp'
+import Sup from '../../../public/assets/IMG/PEOPLE/Caretaker_with_resident.webp'
 
 const useFadeUp = (threshold = 0.12) => {
   const ref = useRef(null);
@@ -56,6 +56,8 @@ export default function CareServicesSection() {
     title: "Specialist Dementia Care",
     desc: "Every resident has a person-centred care plan that reflects their life story, needs and preferences, reviewed regularly so care evolves with them. Reminiscence therapy, familiar faces and gentle routines help residents at The New Grange feel safe, understood and valued.",
     img: Res,
+    alt: "A carer and a resident smiling as they dance together",
+    position: "50% 36%",
     tags: [
       "Person-centred care plans",
       "Reminiscence therapy",
@@ -126,9 +128,11 @@ export default function CareServicesSection() {
                 <div className="relative w-full h-[220px] sm:h-[260px] md:h-[300px] lg:h-[340px] rounded-xl overflow-hidden">
                   <Image
                     src={item.img}
-                    alt={item.title}
+                    alt={item.alt ?? item.title}
                     fill
+                    sizes="(max-width: 767px) 100vw, 600px"
                     className="object-cover"
+                    style={{ objectPosition: item.position }}
                   />
                 </div>
               </FadeUp>

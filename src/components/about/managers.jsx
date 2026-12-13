@@ -86,7 +86,7 @@ const features = [
 </h3>
 
               <p className="text-[#5b4b7a] leading-[1.9] mb-6">
-  The New Grange is a multi-award-winning residential dementia care home on Homefield Road in Worthing, close to the seafront and the main hospital. Part of Haven Care Home Management, we provide 24-hour care for people aged 65 and over living with dementia.
+  The New Grange is a multi-award-winning residential dementia care home on Homefield Road in Worthing, close to the seafront and the main hospital. Part of Haven Care Home Management, we provide 24-hour residential dementia care, rather than nursing care, for people aged 65 and over, and work alongside external healthcare professionals.
 </p>
 
               <p className="text-[#5b4b7a] leading-[1.9] mb-6">
@@ -191,7 +191,7 @@ const features = [
             <div className="relative h-[300px] md:h-[400px] rounded-2xl overflow-hidden shadow-xl">
               <Image
                 src="/assets/IMG/PEOPLE/C_W_R.webp"
-                alt="The New Grange care home in Worthing"
+                alt="Residents enjoying an activity at The New Grange"
                 fill
                 className="object-cover"
               />
@@ -215,7 +215,7 @@ const features = [
 </p>
 
               <p className="text-[#5b4b7a] leading-[1.8]">
-  Jennie's weekly activities, visiting entertainers and TNG On Tour minibus trips to places like Amberley Museum and Brighton keep life interesting, sociable and full of moments to treasure.
+  Our weekly activities, visiting entertainers and TNG On Tour minibus trips to places like Amberley Museum and Brighton keep life interesting, sociable and full of moments to treasure.
 </p>
             </div>
           </FadeUp>

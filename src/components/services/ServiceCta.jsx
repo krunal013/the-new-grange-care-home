@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Int from "../../../public/assets/IMG/INT/RoomSofa.webp";
 import Link from 'next/link';
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, REFERRAL_URL } from "@/lib/site";
 
 const useFadeUp = (threshold = 0.12) => {
   const ref = useRef(null);
@@ -94,11 +95,15 @@ function ServiceCta() {
 
         {/* CTA */}
         <div className="mt-8 flex flex-col sm:flex-row gap-4">
-          <Link href={"/contact-us"} className="bg-[#7c3aed] text-white px-6 py-3 rounded-full text-sm font-medium hover:opacity-90 transition">
+          <Link href={BOOK_VISIT_URL} className="bg-[#7c3aed] text-white px-6 py-3 rounded-full text-sm font-medium hover:opacity-90 transition">
             Book a Visit
           </Link>
 
-          <Link href={"/contact-us"} className="border border-[#7c3aed] text-[#7c3aed] px-6 py-3 rounded-full text-sm font-medium hover:bg-[#7c3aed] hover:text-white transition">
+          <Link href={CHECK_AVAILABILITY_URL} className="border border-[#7c3aed] text-[#7c3aed] px-6 py-3 rounded-full text-sm font-medium hover:bg-[#7c3aed] hover:text-white transition">
+            Check Availability
+          </Link>
+
+          <Link href={REFERRAL_URL} className="border border-[#7c3aed] text-[#7c3aed] px-6 py-3 rounded-full text-sm font-medium hover:bg-[#7c3aed] hover:text-white transition">
             Make a Referral
           </Link>
         </div>

@@ -7,7 +7,8 @@ import Link from "next/link";
 import QuickEnquirySheet from "@/ui/QuickEnquirySheet";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlayIcon, Location01Icon, Call02Icon, Mail01Icon } from "@hugeicons/core-free-icons/index";
-import TurnstileCaptcha from "../common/TurnstileCaptcha";
+import EnquiryForm from "../common/EnquiryForm";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 const FADE_UP_STYLE = `
 @keyframes fadeUp {
@@ -49,13 +50,6 @@ function Herov2() {
   const [mounted, setMounted]               = useState(false);
   const modalVideoRef                        = useRef(null);
   const [isOpen, setIsOpen]                 = useState(false);
-  const [fullName, setFullName]             = useState("");
-  const [email, setEmail]                   = useState("");
-  const [phone, setPhone]                   = useState("");
-  const [subject, setSubject]               = useState("");
-  const [message, setMessage]               = useState("");
-  const [loading, setLoading]               = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -63,58 +57,6 @@ function Herov2() {
     e.preventDefault();
     e.stopPropagation();
     setShowVideoModal(true);
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-
-    if (!fullName || !email || !phone) {
-      alert("Please fill in your name, email, and phone number.");
-      return;
-    }
-
-    try {
-      setLoading(true);
-
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          formType: "home-hero",
-          fullName,
-          email,
-          phone,
-          subject,
-          message,
-          turnstileToken,
-        }),
-      });
-
-      const result = await response.json();
-
-if (!response.ok) {
-  alert(result.message);
-  return;
-}
-
-      if (response.ok && result.success) {
-        alert("Thank you! Your enquiry has been received.");
-        setFullName("");
-        setEmail("");
-        setPhone("");
-        setSubject("");
-        setMessage("");
-      } else {
-        alert("Something went wrong. Please try again.");
-      }
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
   }
 
   useEffect(() => {
@@ -188,7 +130,8 @@ const videoModal = showVideoModal ? (
         {/* ── 3-column headline row ── */}
         <div className="max-w-full flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 gap-6">
 
-          {/* Col 1 — Headline */}
+          {/* Col 1 — Headline + main actions */}
+          <div className="lg:shrink-0">
           <h1
             className="fade-up text-4xl md:text-5xl lg:text-6xl font-semibold text-[#2f2f2f] leading-tight shrink-0"
             style={{ animationDelay: "0.15s" }}
@@ -196,6 +139,21 @@ const videoModal = showVideoModal ? (
            A Safe, Loving Home <br />
             for the One <span className="text-purple-600">You Love</span>
           </h1>
+          <div
+            className="fade-up mt-6 flex flex-wrap gap-3"
+            style={{ animationDelay: "0.2s" }}
+          >
+            <Link href={BOOK_VISIT_URL} className="rounded-full bg-purple-600 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-purple-700">
+              Book a Visit
+            </Link>
+            <Link href={CHECK_AVAILABILITY_URL} className="rounded-full border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition hover:bg-purple-50">
+              Check Availability
+            </Link>
+            {/* <a href={PHONE_HREF} className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-semibold text-[#2f2f2f] transition hover:border-purple-600 hover:text-purple-700">
+              <HugeiconsIcon icon={Call02Icon} size={18} /> {PHONE_DISPLAY}
+            </a> */}
+          </div>
+          </div>
           <p className="sr-only">
             Welcome to The New Grange, a multi-award-winning residential dementia care home in Worthing, West Sussex,
             close to the seafront. Excellence in dementia care, delivered with warmth, patience and dignity by a team who treat residents like family.
@@ -253,9 +211,8 @@ const videoModal = showVideoModal ? (
             <video
               className="w-full h-80 sm:h-96 lg:h-full object-cover"
               autoPlay muted loop playsInline preload="metadata"
-              poster="/assets/video/HHpromo-poster.webp"
+              poster="/assets/IMG/EXT/Home.webp"
             >
-              <source src="/assets/video/HHpromo.webm" type="video/webm" />
               <source src="/assets/video/NewGrange.mp4"  type="video/mp4" />
               Your browser does not support the video.
             </video>
@@ -275,19 +232,11 @@ const videoModal = showVideoModal ? (
           {/* Form */}
           <div className="hidden lg:flex w-[420px] rounded-2xl shrink-0 bg-white p-6 flex-col justify-center">
             <h2 className="text-2xl font-semibold text-[#2f2f2f] mb-4">Quick Enquiry</h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input type="text"  placeholder="Name"    value={fullName} onChange={(e) => setFullName(e.target.value)} required className="border border-gray-200 rounded-2xl px-3 py-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#6c5fcc]" />
-              <input type="tel"   placeholder="Phone"   value={phone} onChange={(e) => setPhone(e.target.value)} required className="border border-gray-200 rounded-2xl px-3 py-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#6c5fcc]" />
-              <input type="email" placeholder="Email"   value={email} onChange={(e) => setEmail(e.target.value)} required className="border border-gray-200 rounded-2xl px-3 py-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#6c5fcc]" />
-              <input type="text"  placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="border border-gray-200 rounded-2xl px-3 py-4 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#6c5fcc]" />
-              <textarea placeholder="Message" rows="3" value={message} onChange={(e) => setMessage(e.target.value)} className="w-full border border-gray-200 rounded-2xl px-3 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#6c5fcc] resize-none" />
-              <TurnstileCaptcha
-  onVerify={(token) => setTurnstileToken(token)}
-/>
-              <button type="submit" disabled={loading} className="bg-linear-to-b from-purple-600 to-purple-800 w-full text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition">
-                {loading ? "Sending..." : "Send Enquiry"}
-              </button>
-            </form>
+            <EnquiryForm
+              formType="home-hero"
+              inputClass="bg-white border border-gray-200 rounded-2xl px-3 py-3 text-sm w-full focus:outline-none focus:ring-1 focus:ring-[#6c5fcc]"
+              buttonClass="bg-linear-to-b from-purple-600 to-purple-800 w-full text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition disabled:opacity-60"
+            />
           </div>
         </div>
 
@@ -314,7 +263,7 @@ const videoModal = showVideoModal ? (
           style={{ animationDelay: "0.45s" }}
         >
           <div className="text-xl font-medium flex items-center justify-between group cursor-pointer">
-            <button onClick={() => setIsOpen(true)}>Quick Inquiry</button>
+            <button onClick={() => setIsOpen(true)}>Quick Enquiry</button>
             <button onClick={() => setIsOpen(true)} className="ml-1 group-hover:translate-x-1 transition">→</button>
           </div>
         </div>

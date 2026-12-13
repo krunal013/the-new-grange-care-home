@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Approach from "../../../public/assets/images/Software.jpg"; // use interior / neutral image
+import Approach from "../../../public/assets/images/ExtraImages/Resident_Dancing.webp";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ShieldCheckIcon,
@@ -44,9 +44,10 @@ function CareApproach() {
             <div className="relative w-full h-[280px] sm:h-[340px] lg:h-[380px] rounded-2xl lg:rounded-[30px] overflow-hidden z-10">
               <Image
                 src={Approach}
-                alt="Care environment"
+                alt="A carer and a resident dancing together at The New Grange"
                 fill
-                className="object-cover"
+                sizes="(max-width: 1023px) 100vw, 600px"
+                className="object-cover object-[50%_18%]"
               />
             </div>
 

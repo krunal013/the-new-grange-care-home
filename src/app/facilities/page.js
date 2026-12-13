@@ -8,7 +8,7 @@ export const metadata = {
   title: "Care Home Facilities, Activities & Dining in Worthing",
 
   description:
-    "Personalised en-suite style bedrooms, cosy lounges, a reminiscence room, hair salon, secure garden, home-cooked meals and a lively activities programme at The New Grange care home in Worthing.",
+    "Personalised bedrooms, cosy lounges, a reminiscence room, hair salon, secure garden, home-cooked meals and a lively activities programme at The New Grange care home in Worthing.",
 
   keywords: [
     "care home facilities Worthing",

@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/site";
 import React from 'react'
 import Form from "../../components/contact/form"
 import LocationSection from '@/components/contact/LocationSection'
+import NextSteps from '@/components/contact/NextSteps'
 
 export const metadata = {
   title: "Contact Us & Arrange a Visit \u2013 Care Home Worthing",
@@ -62,6 +63,7 @@ function page() {
   }}
 />
         <Form/>
+        <NextSteps/>
         <LocationSection/>
     </>
   )

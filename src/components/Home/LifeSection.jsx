@@ -23,8 +23,8 @@ const sections = [
         desc: "A generous decking area with garden tables, chairs and parasols for shade on sunny afternoons.",
       },
       {
-        title: "Flowers & quiet corners",
-        desc: "Potted plants, flowers and peaceful seating areas where residents can unwind or sit and chat with loved ones.",
+        title: "Our Beach House & bus stop",
+        desc: "Residents helped decorate our very own Beach House, and helped build and paint the garden bus stop, a familiar place to sit and reminisce.",
       },
       {
         title: "BBQs & celebrations",
@@ -52,7 +52,7 @@ const sections = [
       },
       {
         title: "Little comforts",
-        desc: "An in-house hair salon, a Hydration Station for refreshments and a nurse call system in every room.",
+        desc: "An in-house hair salon, a Hydration Station for refreshments and a resident call bell system in every room.",
       },
     ],
   },
@@ -83,12 +83,12 @@ const sections = [
 
   {
     title: ["Days Filled With ", "Joy", " & Purpose"],
-    desc: "Jennie, our Activities Coordinator, plans a varied weekly programme that keeps residents engaged, smiling and connected.",
+    desc: "Nirali Patel, our Activities Coordinator, and the team bring a varied weekly programme that keeps residents engaged, smiling and connected.",
     img: Activity,
     features: [
       {
         title: "Daily engagement",
-        desc: "Arts and crafts, gentle exercise, singing, dancing and visiting entertainers fill the week with something to look forward to.",
+        desc: "Ballroom dancing, weekly drumming, arts and crafts, flower arranging and visiting entertainers fill the week with something to look forward to.",
       },
       {
         title: "Social connections",

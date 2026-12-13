@@ -253,3 +253,15 @@ body {
   animation: scroll-left 130s linear infinite;
   will-change: transform;
 }
+/* Activities: the chosen section eases in when its tab changes */
+@media (prefers-reduced-motion: no-preference) {
+  .activity-section {
+    animation: activitySectionIn 0.4s ease-out;
+  }
+}
+@keyframes activitySectionIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}

@@ -5,6 +5,7 @@ import CareHomeUk from "../../../public/assets/images/Brand/carehomecouk_Logo_Te
 import OpenScore from "../../../public/assets/images/Brand/NewGrangeScore.png";
 import Qr from "../../../public/assets/images/Brand/Qr.png"
 import { HugeiconsIcon } from "@hugeicons/react";
+import { CAREHOME_REVIEWS_URL, CAREHOME_SUBMIT_URL, CQC } from "@/lib/site";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons/index";
 
 const useFadeUp = (threshold = 0.12) => {
@@ -63,7 +64,7 @@ function CQCWidget() {
     script.id = "cqc-widget-script";
     script.type = "text/javascript";
     script.src =
-      "https://www.cqc.org.uk/sites/all/modules/custom/cqc_widget/widget.js?data-id=1-101654904&data-host=https://www.cqc.org.uk&type=provider";
+      "https://www.cqc.org.uk/sites/all/modules/custom/cqc_widget/widget.js?data-id=1-131448689&data-host=https://www.cqc.org.uk&type=location";
     containerRef.current.appendChild(script);
 
     return () => {
@@ -238,6 +239,17 @@ function Reviewd() {
     <FadeUp delay={0} className="h-full">
       <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-inner flex flex-col justify-center items-center h-full min-h-[260px]">
         <CQCWidget />
+        <p className="mt-4 text-center text-sm text-gray-600">
+          Report published {CQC.reportDate}.{" "}
+          <a
+            href={CQC.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-purple-700 underline"
+          >
+            Read our CQC report
+          </a>
+        </p>
       </div>
     </FadeUp>
 
@@ -254,9 +266,9 @@ function Reviewd() {
             />
           </div>
 
-          <h3 className="font-semibold text-lg text-[#2f2f2f] mb-6">
+          {/* <h3 className="font-semibold text-lg text-[#2f2f2f] mb-6">
             New Grange
-          </h3>
+          </h3> */}
 
           <div className="flex items-center gap-6 mb-6">
             <div className="w-16 h-16 flex items-center justify-center rounded-full border-4 border-blue-500 text-blue-600 font-semibold text-lg shrink-0">
@@ -270,7 +282,7 @@ function Reviewd() {
               <p>
                 for New Grange{" "}
                 <a
-                  href="https://www.carehome.co.uk/carehome.cfm/searchazref/10001070VERN#reviews"
+                  href={CAREHOME_REVIEWS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 font-medium hover:underline"
@@ -282,7 +294,7 @@ function Reviewd() {
           </div>
 
           <a
-            href="https://www.carehome.co.uk/review-submit/8711"
+            href={CAREHOME_SUBMIT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center w-full px-5 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm font-medium transition"
@@ -292,7 +304,7 @@ function Reviewd() {
         </div>
 
         <a
-          href="https://www.carehome.co.uk/carehome.cfm/searchazref/10001018BEEA#reviews"
+          href={CAREHOME_REVIEWS_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-gray-400 text-xs font-medium hover:underline mt-6"

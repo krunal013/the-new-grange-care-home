@@ -223,15 +223,12 @@ function CareHomeCard({ home, index }) {
 function CareHomeList() {
   const sectionRef = useRef(null)
   const headerRef  = useRef(null)
-  const cardRefs   = useRef([])
 
   useEffect(() => {
     let ctx
 
     const initGsap = async () => {
       const { gsap }          = await import('gsap')
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-      gsap.registerPlugin(ScrollTrigger)
 
       ctx = gsap.context(() => {
         gsap.fromTo(
@@ -239,31 +236,6 @@ function CareHomeList() {
           { autoAlpha: 0, y: 36 },
           { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }
         )
-
-       cardRefs.current.forEach((card) => {
-  if (!card) return
-
-  gsap.set(card, { autoAlpha: 1, y: 0 })
-
-  gsap.fromTo(
-    card,
-    {
-      autoAlpha: 0,
-      y: 50,
-    },
-    {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 88%',
-        toggleActions: 'play none none none',
-      },
-    }
-  )
-})
       }, sectionRef)
     }
 
@@ -311,7 +283,7 @@ function CareHomeList() {
             Our Other Care Homes
           </h2>
           <p className="text-base text-[#7e6a9f]  mx-auto leading-[1.7] font-normal">
-            The New Grange is proud to be part of Haven Care Home Management, a long-established,
+            The New Grange is proud to be part of Haven Care Home Management, a long-established, <br />
             privately run group of five care homes across the south of England, each sharing the same heart for dementia care.
           </p>
         </div>
@@ -321,7 +293,6 @@ function CareHomeList() {
           {careHomes.map((home, index) => (
             <div
               key={home.id}
-              ref={el => { cardRefs.current[index] = el }}
               className="gsap-card"
             >
               <CareHomeCard home={home} index={index} />

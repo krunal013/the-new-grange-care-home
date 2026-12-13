@@ -1,86 +1,10 @@
 "use client";
 import { CallRinging04FreeIcons, CallRinging04Icon, MailLove01Icon } from "@hugeicons/core-free-icons/index";
 import { HugeiconsIcon } from "@hugeicons/react";
-import React, { useState } from "react";
-import TurnstileCaptcha from "../common/TurnstileCaptcha";
+import React from "react";
+import EnquiryForm from "../common/EnquiryForm";
 
 function QuickEnquiryPremium() {
-  const [loading, setLoading] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
-
-const [formData, setFormData] = useState({
-  fullName: "",
-  phone: "",
-  email: "",
-  subject: "",
-  message: "",
-  consent: false,
-});
-
-const handleChange = (e) => {
-  const { name, value, type, checked } = e.target;
-
-  setFormData((prev) => ({
-    ...prev,
-    [name]: type === "checkbox" ? checked : value,
-  }));
-};
-
-const handleSubmit = async (e) => {
-  e.preventDefault();
-
-  if (!formData.consent) {
-    alert("Please accept the privacy policy.");
-    return;
-  }
-
-  try {
-    setLoading(true);
-
-    const response = await fetch("/api/enquiry", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        formType: "about-page",
-        fullName: formData.fullName,
-        phone: formData.phone,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        turnstileToken,
-      }),
-    });
-
-   const result = await response.json();
-
-if (!response.ok) {
-  alert(result.message);
-  return;
-}
-
-    if (result.success) {
-      alert("Thank you! Your enquiry has been received.");
-
-      setFormData({
-        fullName: "",
-        phone: "",
-        email: "",
-        subject: "",
-        message: "",
-        consent: false,
-      });
-    } else {
-      alert("Something went wrong. Please try again.");
-    }
-  } catch (error) {
-    console.error(error);
-    alert("Something went wrong. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
   return (
     <section className="w-full py-10 lg:py-20 px-6 md:px-12 lg:px-20 bg-[#f9f7fb]">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-stretch">
@@ -140,92 +64,13 @@ if (!response.ok) {
         {/* RIGHT FORM */}
         <div className="bg-linear-to-br from-[#f5e3ffcc] to-[#e7e2fecc] backdrop-blur-xl border border-white/40 p-6 md:p-8 rounded-3xl">
   
-  <form onSubmit={handleSubmit} className="space-y-5">
-
-    {/* INPUT */}
-    
-    <input
-  type="text"
-  name="fullName"
-  value={formData.fullName}
-  onChange={handleChange}
-  required
-  placeholder="Full Name"
-  className="w-full px-5 py-4 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
-/>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        
-    <input
-  type="tel"
-  name="phone"
-  value={formData.phone}
-  onChange={handleChange}
-  required
-  placeholder="Phone Number"
-  className="w-full px-5 py-4 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
-/>
-
-   <input
-  type="email"
-  name="email"
-  value={formData.email}
-  onChange={handleChange}
-  required
-  placeholder="Email Address"
-  className="w-full px-5 py-4 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
-/>
-    </div>
-
-
-   <input
-  type="text"
-  name="subject"
-  value={formData.subject}
-  onChange={handleChange}
-  required
-  placeholder="Subject"
-  className="w-full px-5 py-4 rounded-full bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
-/>
-
-    {/* TEXTAREA */}
-    <textarea
-  rows="4"
-  name="message"
-  value={formData.message}
-  onChange={handleChange}
-  required
-  placeholder="Your Message"
-  className="w-full px-5 py-4 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none transition"
-/>
-
-    {/* CONSENT */}
-    <div className="flex items-start gap-3 text-xs text-gray-500">
-      <input
-  type="checkbox"
-  name="consent"
-  checked={formData.consent}
-  onChange={handleChange}
-  className="mt-1 accent-purple-500"
-/>
-      <p>
-        I agree that my personal data will be processed in accordance
-        with the privacy policy.
-      </p>
-    </div>
-    <TurnstileCaptcha
-  onVerify={(token) => setTurnstileToken(token)}
-/>
-
-    {/* BUTTON */}
-    <button
-  type="submit"
-  disabled={loading}
-  className="w-full py-4 rounded-full text-sm font-medium text-white bg-gradient-to-r from-purple-500 to-purple-700 hover:from-purple-600 hover:to-purple-800 transition-all duration-300 shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
->
-  {loading ? "Sending..." : "Send Message"}
-</button>
-
-  </form>
+  <EnquiryForm
+            formType="about-page"
+            requireConsent
+            buttonLabel="Send Message"
+            inputClass="w-full px-5 py-4 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
+            buttonClass="w-full py-4 rounded-full text-sm font-medium text-white bg-gradient-to-r from-purple-500 to-purple-700 hover:from-purple-600 hover:to-purple-800 transition-all duration-300 shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+          />
 </div>
 
       </div>

@@ -1,0 +1,90 @@
+// The weekly menu supplied by the home. To update it, change `weekCommencing`
+// and the dishes below; the Facilities page picks everything up from here.
+export const weekCommencing = "30 November 2026";
+
+export const weeklyMenu = [
+  {
+    day: "Monday",
+    breakfast: "Cooked breakfast",
+    lunch: "Poached cod with mushroom sauce",
+    secondChoice: "Bacon, belly pork and rice",
+    vegetables: "Peas, baby carrots",
+    potatoes: "New potatoes",
+    sweet: "Pineapple sponge",
+    coldSweet: "Fruit yoghurts",
+    supper: "Baked cheese polenta",
+  },
+  {
+    day: "Tuesday",
+    breakfast: "Porridge",
+    lunch: "Sweet and sour pork with rice",
+    secondChoice: "Beef lasagne",
+    vegetables: "Broccoli, mixed veg",
+    potatoes: "Jacket wedges",
+    sweet: "Spotted dick",
+    coldSweet: "Butterscotch mousse",
+    supper: "Fishcake and hoops",
+  },
+  {
+    day: "Wednesday",
+    breakfast: "Cooked breakfast",
+    lunch: "Roast pork with apple sauce",
+    secondChoice: "Creamy Tuscany chicken and rice",
+    vegetables: "Cabbage, carrots",
+    potatoes: "Roast potatoes",
+    sweet: "Sticky toffee pudding",
+    coldSweet: "Fruit fool",
+    supper: "Cheese and tomato pizza",
+  },
+  {
+    day: "Thursday",
+    breakfast: "Porridge",
+    lunch: "Lamb curry and rice",
+    secondChoice: "Chicken and veg pie",
+    vegetables: "Greens, broccoli",
+    potatoes: "Herby potatoes",
+    sweet: "Rhubarb and apple crumble",
+    coldSweet: "Cheese and biscuits",
+    supper: "Savoury baked pasta",
+  },
+  {
+    day: "Friday",
+    breakfast: "Cooked breakfast",
+    lunch: "Battered cod with tartare sauce",
+    secondChoice: "Chicken tarragon with rice",
+    vegetables: "Carrots, peas",
+    potatoes: "French fries",
+    sweet: "Tiramisu",
+    coldSweet: "Strawberry mousse",
+    supper: "Sandwich",
+  },
+  {
+    day: "Saturday",
+    breakfast: "Fruit juice and toast",
+    lunch: "Lemon pepper chicken",
+    secondChoice: "Beef casserole with croutons",
+    vegetables: "Mixed veg, broccoli",
+    potatoes: "Sauté potatoes",
+    sweet: "Fruit pavlova",
+    coldSweet: "Chocolate mousse",
+    supper: "Fresh cut sandwiches",
+  },
+  {
+    day: "Sunday",
+    breakfast: "Fruit juice and toast",
+    lunch: "Roast chicken with stuffing",
+    secondChoice: "Lamb casserole",
+    vegetables: "Cabbage, carrots",
+    potatoes: "Roast potatoes",
+    sweet: "Bread and butter pudding",
+    coldSweet: "Eton mess",
+    supper: "Thick veg soup",
+  },
+];
+
+// Served every day of the week.
+export const everyDay = {
+  cereals: "Cereals available every day",
+  afternoonCake: "Home-made cakes",
+  supperAlternative: "Soup of the day / assorted sandwich",
+};

@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MapPin, ArrowUpRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
+import { BOOK_VISIT_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 export default function LandingMap() {
   return (
@@ -109,7 +110,11 @@ export default function LandingMap() {
                       className="text-pink-500 mt-1 shrink-0"
                     />
                     <p className="text-sm text-black/75 leading-relaxed">
-                      Call 01903 213 693 to arrange a visit. Walk around, ask anything and see daily life for yourself, with no pressure.
+                      Call{" "}
+                      <a href={PHONE_HREF} className="font-semibold text-purple-700 underline">
+                        {PHONE_DISPLAY}
+                      </a>{" "}
+                      to arrange a visit. Walk around, ask anything and see daily life for yourself, with no pressure.
                     </p>
                   </div>
                 </div>
@@ -117,7 +122,7 @@ export default function LandingMap() {
 
               {/* CTA */}
               <Link
-                href="/contact-us"
+                href={BOOK_VISIT_URL}
                 className="relative z-10 mt-10 inline-flex items-center justify-center gap-2 cursor-pointer rounded-full bg-white text-[#1f1f1f] border border-purple-200 active:scale-95 px-6 py-3 font-medium hover:scale-105 transition-all duration-300"
               >
                 Book a Visit

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { BOOK_VISIT_URL, EMAIL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
 import Image from "next/image";
 import HavenCare from "@/../public/assets/images/Brand/HavenCare.jpg";
 import {
@@ -40,14 +41,14 @@ const Footer = () => {
 
             <div className="mt-8 flex flex-wrap gap-2 md:gap-4">
               <Link
-                href="/contact-us"
+                href={BOOK_VISIT_URL}
                 className="bg-white text-purple-900 px-6 py-3 rounded-full font-semibold text-xs md:text-base hover:opacity-90 transition"
               >
                 Book a Visit
               </Link>
 
               <Link
-                href="/contact-us"
+                href={REFERRAL_URL}
                 className="border border-white px-6 py-3 rounded-full text-xs md:text-base hover:bg-white hover:text-purple-900 transition"
               >
                 Make a Referral
@@ -93,16 +94,16 @@ const Footer = () => {
 
               <ul className="space-y-3 text-sm md:text-base text-purple-100">
   <li>
-    <Link href="#">Dementia Care</Link>
+    <Link href="/our-care">Dementia Care</Link>
   </li>
   <li>
-    <Link href="#">Residential Living</Link>
+    <Link href="/our-care">Residential Living</Link>
   </li>
   <li>
-    <Link href="#">Life at The New Grange</Link>
+    <Link href="/facilities">Life at The New Grange</Link>
   </li>
   <li>
-    <Link href="#">Family Support</Link>
+    <Link href="/contact-us">Family Support</Link>
   </li>
 </ul>
             </div>
@@ -142,7 +143,7 @@ const Footer = () => {
                   <p className="text-sm text-purple-300">Email</p>
 
                   <p className="text-sm md:text-lg text-white break-words">
-                    admin@thenewgrange-dementiacarehome.co.uk
+                    <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a>
                   </p>
                 </div>
               </div>
@@ -159,7 +160,7 @@ const Footer = () => {
                   <p className="text-sm text-purple-300">Phone</p>
 
                   <p className="text-base md:text-lg text-white font-semibold">
-                    01903 213 693
+                    <a href={PHONE_HREF} className="hover:underline">{PHONE_DISPLAY}</a>
                   </p>
                 </div>
               </div>

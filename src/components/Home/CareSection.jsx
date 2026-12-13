@@ -3,9 +3,9 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import Butterfly from "../../../public/assets/images/Home/flowerprop.png";
-import Rcare from "../../../public/assets/images/Home/B1.webp";
-import Dcare from "../../../public/assets/images/Home/B2.webp";
-import Support from "../../../public/assets/images/Home/B3.webp";
+import Rcare from "../../../public/assets/IMG/PEOPLE/Caretaker_with_resident.webp";
+import Dcare from "../../../public/assets/IMG/PEOPLE/Dance3.webp";
+import Support from "../../../public/assets/IMG/PEOPLE/Resident_Guesture.webp";
 import Link from "next/link";
 import { CiLocationArrow1 } from "react-icons/ci";
 import useReveal from "@/ui/useReveal"; // 👈 hook
@@ -67,14 +67,14 @@ const CareSection = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className="reveal relative bg-white rounded-3xl h-125 flex flex-col justify-between border border-gray-300 hover:-translate-y-1 transition duration-300"
+              className="reveal relative bg-white rounded-3xl min-h-125 flex flex-col justify-between border border-gray-300 hover:-translate-y-1 transition duration-300"
             >
               {/* Image */}
-              <div className="w-full h-72 p-3 overflow-hidden">
+              <div className="w-full p-3">
                 <Image
                   src={service.img}
                   alt={service.title}
-                  className="w-full h-full object-cover rounded-2xl"
+                  className="w-full aspect-[16/10] object-cover rounded-2xl"
                 />
               </div>
 

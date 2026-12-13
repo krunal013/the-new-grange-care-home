@@ -256,7 +256,9 @@ export default function FacilityCarousel({ title, desc, data }) {
                   alt={item.title}
                   fill
                   draggable={false}
+                  sizes="(max-width: 767px) 300px, 500px"
                   className="object-cover"
+                  style={{ objectPosition: item.position }}
                 />
                 <div
                   className="absolute bottom-4 left-4 bg-white/95 rounded-xl p-3 text-[13px] leading-[1.6]"

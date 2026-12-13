@@ -165,7 +165,7 @@ export default function RootLayout({ children }) {
           logo: `${SITE_URL}/android-chrome-512x512.png`,
         },
         {
-          "@type": ["LocalBusiness", "MedicalBusiness"],
+          "@type": "LocalBusiness",
           parentOrganization: { "@id": `${SITE_URL}/#organization` },
           description:
             "Award-winning residential dementia care home in Worthing, West Sussex, offering 24-hour specialist dementia care.",
