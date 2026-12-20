@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BOOK_VISIT_URL, EMAIL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, EMAIL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
 import Image from "next/image";
 import HavenCare from "@/../public/assets/images/Brand/HavenCare.jpg";
 import {
@@ -23,14 +23,14 @@ const Footer = () => {
           <div className="md:col-span-5">
             <Image
               alt="Haven Care Logo"
-              src={HavenCare}
+              src={HavenCare} sizes="288px"
               className="w-64 md:w-72 rounded-lg"
             />
 
             <div>
               <Image
                 alt="Autumna Rating"
-                src={AutoMnaRating}
+                src={AutoMnaRating} sizes="400px"
                 className="w-[80%] shadow-inner mt-4"
               />
             </div>
@@ -45,6 +45,13 @@ const Footer = () => {
                 className="bg-white text-purple-900 px-6 py-3 rounded-full font-semibold text-xs md:text-base hover:opacity-90 transition"
               >
                 Book a Visit
+              </Link>
+
+              <Link
+                href={CHECK_AVAILABILITY_URL}
+                className="border border-white px-6 py-3 rounded-full text-xs md:text-base hover:bg-white hover:text-purple-900 transition"
+              >
+                Check Availability
               </Link>
 
               <Link
@@ -171,7 +178,7 @@ const Footer = () => {
         {/* BOTTOM BAR */}
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-purple-200 text-sm">
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()} The New Grange
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> The New Grange
           </p>
 
           <div className="flex gap-6 mt-3 md:mt-0">

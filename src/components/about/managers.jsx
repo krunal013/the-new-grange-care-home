@@ -57,7 +57,7 @@ const FadeUp = ({ children, delay = 0, className = "" }) => {
 export default function AboutDetails() {
 const features = [
   { icon: Home01Icon, text: "Dementia Care" },
-  { icon: SparklesIcon, text: "48 Bedrooms" },
+  { icon: SparklesIcon, text: "Up to 58 Residents" },
   { icon: StoreLocation01Icon, text: "Worthing" },
   { icon: Sun01Icon, text: "Daily Activities" },
   { icon: Tree02Icon, text: "Secure Garden" },
@@ -92,9 +92,9 @@ const features = [
               <p className="text-[#5b4b7a] leading-[1.9] mb-6">
                 Our home offers{" "}
                 <span className="text-[#2d1b4e] font-medium">
-                  48 comfortable bedrooms
+                  comfortable bedrooms
                 </span>
-                , some with double occupancy, each one ready to be filled with your loved one's own photos and treasured belongings.
+                , some with double occupancy, each one ready to be filled with your loved one's own photos and treasured belongings. We are registered to accommodate up to 58 residents.
               </p>
 
               <p className="text-[#5b4b7a] leading-[1.9] mb-6">
@@ -190,7 +190,7 @@ const features = [
           <FadeUp delay={0}>
             <div className="relative h-[300px] md:h-[400px] rounded-2xl overflow-hidden shadow-xl">
               <Image
-                src="/assets/IMG/PEOPLE/C_W_R.webp"
+                src="/assets/IMG/PEOPLE/C_W_R.webp" sizes="(max-width: 1023px) 100vw, 600px"
                 alt="Residents enjoying an activity at The New Grange"
                 fill
                 className="object-cover"

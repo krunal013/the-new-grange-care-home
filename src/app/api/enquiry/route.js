@@ -24,6 +24,36 @@ const preferredContact = escapeHtml(fields.preferredContact);
 const reason = escapeHtml(fields.reason);
 const message = escapeHtml(fields.message);
 
+// Answers that only the visit and availability forms ask for.
+const visitDate = new Date(`${fields.preferredDate}T12:00:00Z`);
+const extraRows = [
+  [
+    "Preferred Visit Date",
+    isNaN(visitDate)
+      ? ""
+      : visitDate.toLocaleDateString("en-GB", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        }),
+  ],
+  ["Preferred Visit Time", escapeHtml(fields.preferredTime)],
+  ["Number of Visitors", escapeHtml(fields.visitors)],
+  ["Care Needed For", escapeHtml(fields.careFor)],
+  ["When Care Is Needed", escapeHtml(fields.timeframe)],
+]
+  .filter(([, value]) => value)
+  .map(
+    ([label, value]) => `
+            <tr>
+              <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#ffffff;">${label}</td>
+              <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${value}</td>
+            </tr>`
+  )
+  .join("");
+
 if (!fullName || (!email && !phone)) {
   return Response.json(
     {
@@ -93,6 +123,14 @@ switch (formType) {
     enquirySubject = "New Enquiry - Received from About Page";
     break;
 
+  case "book-visit":
+    enquirySubject = "Book a Visit - New Viewing Enquiry from Website";
+    break;
+
+  case "check-availability":
+    enquirySubject = "Check Availability - New Enquiry from Website";
+    break;
+
   case "contact-page":
     enquirySubject = "New Enquiry - Received from Contact Page";
     break;
@@ -105,7 +143,7 @@ switch (formType) {
 const { error } = await resend.emails.send({
   from: "The New Grange <website@thenewgrange-dementiacarehome.co.uk>",
   // to: ["krunalmistry13000@gmail.com"],
-  to: ["admin@thenewgrange-dementiacarehome.co.uk"],
+  to: ["info@thenewgrange-dementiacarehome.co.uk"],
   subject: enquirySubject,
 
   html: `
@@ -169,6 +207,8 @@ const { error } = await resend.emails.send({
               <td style="padding:13px 20px;color:#6b21a8;font-size:13px;font-weight:600;border-bottom:1px solid #ede9f6;background:#ffffff;">Reason for Enquiry</td>
               <td style="padding:13px 20px;color:#374151;font-size:13px;border-bottom:1px solid #ede9f6;background:#ffffff;">${reason}</td>
             </tr>` : ""}
+
+            ${extraRows}
 
             ${message ? `
             <tr>

@@ -13,7 +13,7 @@ function Managersection() {
           {/* LEFT - IMAGE */}
           <div className="relative w-full h-[420px] rounded-2xl overflow-hidden shadow-md">
             <Image
-              src={ManagerImage}
+              src={ManagerImage} sizes="(max-width: 1023px) 100vw, 620px"
               alt="Emma Ronney, Registered Manager at The New Grange"
               fill
               className="object-cover"

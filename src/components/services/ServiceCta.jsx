@@ -62,7 +62,7 @@ function ServiceCta() {
   {/* ✅ DESKTOP IMAGE (your original style) */}
   <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-[55%]">
     <Image
-      src={Int}
+      src={Int} sizes="(max-width: 1023px) 100vw, 55vw"
       alt="Care home environment"
       fill
       priority
@@ -114,7 +114,7 @@ function ServiceCta() {
 
   <div className="relative w-full h-[240px] sm:h-[300px] lg:hidden rounded-xl overflow-hidden mt-6">
     <Image
-      src={Int}
+      src={Int} sizes="(max-width: 1023px) 100vw, 55vw"
       alt="Care home environment"
       fill
       className="object-cover"

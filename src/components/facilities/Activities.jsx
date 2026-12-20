@@ -1,400 +1,264 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Archive02Icon,
-  Baby01Icon,
-  BalloonsIcon,
-  BbqGrillIcon,
-  BirthdayCakeIcon,
-  BubbleChatIcon,
-  Bus01Icon,
-  Calendar03Icon,
-  CardiganIcon,
-  DiceIcon,
+  Apple01Icon,
+  BeachIcon,
   DrumIcon,
-  FireworksIcon,
+  FavouriteIcon,
   FlowerIcon,
-  GiftCardIcon,
-  GiftIcon,
-  HairDryerIcon,
-  HandHeartIcon,
+  FlowerPotIcon,
   HeartHandshakeIcon,
-  HorseHeadIcon,
   LaurelWreath01Icon,
   Mic01Icon,
-  MusicNote03Icon,
   MusicNoteSquare01Icon,
-  PaintBoardIcon,
-  ScissorIcon,
-  PartyIcon,
-  PencilIcon,
-  PieIcon,
   PineTreeIcon,
-  PopcornIcon,
-  PuzzleIcon,
+  Plant02Icon,
+  PumpkinIcon,
+  ShellfishIcon,
   SnowIcon,
-  Sun01Icon,
-  Tablet01Icon,
-  TowelsIcon,
-  UserGroupIcon,
-  Yoga02Icon,
+  Sun03Icon,
 } from "@hugeicons/core-free-icons";
-import { activityPlan, planMonth } from "@/components/Data/activityPlan";
+import { activityPlan, planYear } from "@/components/Data/activityPlan";
+import { useToday } from "@/lib/useToday";
 
-const THEMES = {
-  green: {
-    color: "from-[#F0F8EA] to-[#FBFDF9]",
-    iconBg: "bg-[#7AAA42]",
-    text: "text-[#4F7326]",
-    border: "border-[#DDECCF]",
-  },
-  rose: {
-    color: "from-[#FFF0F4] to-[#FFF8FA]",
-    iconBg: "bg-[#D96C8B]",
-    text: "text-[#B14E6B]",
-    border: "border-[#F2D8E1]",
-  },
-  blue: {
-    color: "from-[#EEF5FF] to-[#F8FBFF]",
-    iconBg: "bg-[#4D83C8]",
-    text: "text-[#3568AA]",
-    border: "border-[#D7E5F7]",
-  },
-  purple: {
-    color: "from-[#F6F0FF] to-[#FCFAFF]",
-    iconBg: "bg-[#8A67C9]",
-    text: "text-[#6E4EA7]",
-    border: "border-[#E5DCF5]",
-  },
-  amber: {
-    color: "from-[#FFF5EA] to-[#FFFBF5]",
-    iconBg: "bg-[#E58A2D]",
-    text: "text-[#A85B0E]",
-    border: "border-[#F3E0C0]",
-  },
-  teal: {
-    color: "from-[#EEF9FC] to-[#FAFEFF]",
-    iconBg: "bg-[#4FAAC3]",
-    text: "text-[#2B7489]",
-    border: "border-[#D7EDF2]",
-  },
-};
-const THEME_ORDER = Object.values(THEMES);
+const BALLROOM = "Ballroom dancing";
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-const sections = [
-  {
-    title: "Music & Entertainment",
-    desc: "Live music, visiting singers and dancing, with everyone welcome to join in.",
-    activities: [
-      {
-        title: "Drumming with Dom",
-        desc: "A lively weekly session where everyone can keep the beat and make music together.",
-        icon: DrumIcon,
-      },
-      {
-        title: "Live Singers",
-        desc: "Emily, Lilly, Ryan and Retro Ralph visit to sing favourite songs residents know and love.",
-        icon: Mic01Icon,
-      },
-      {
-        title: "Sarah Plays the Violin",
-        desc: "An afternoon of live violin music to sit back and enjoy.",
-        icon: MusicNote03Icon,
-      },
-      {
-        title: "Ballroom Dancing",
-        desc: "Residents love to watch, clap along and take to the floor themselves.",
-        icon: MusicNoteSquare01Icon,
-      },
-    ],
-  },
-  {
-    title: "Christmas Celebrations",
-    desc: "The big moments of the season, shared together.",
-    activities: [
-      {
-        title: "Residents' Christmas Party",
-        desc: "Music, laughter and good company at our residents' own Christmas party.",
-        icon: PartyIcon,
-      },
-      {
-        title: "Carols & Festive Films",
-        desc: "Christmas films, carols and a warming cup of hot chocolate on Christmas Eve.",
-        icon: PopcornIcon,
-      },
-      {
-        title: "Christmas Day Celebration",
-        desc: "A special day of festive cheer together at The New Grange.",
-        icon: PineTreeIcon,
-      },
-      {
-        title: "New Year's Eve Countdown",
-        desc: "Counting down to the new year and looking back on happy memories.",
-        icon: FireworksIcon,
-      },
-    ],
-  },
-  {
-    title: "Crafts & Baking",
-    desc: "Creative, hands-on sessions with no pressure to be perfect.",
-    activities: [
-      {
-        title: "Christmas Cards & Baubles",
-        desc: "Making cards and decorating baubles for the festive season.",
-        icon: GiftCardIcon,
-      },
-      {
-        title: "Wreath Making",
-        desc: "Festive wreaths, from colourful pom poms to traditional greenery.",
-        icon: LaurelWreath01Icon,
-      },
-      {
-        title: "Paper Snowflakes",
-        desc: "Folding and cutting paper snowflakes to decorate the home.",
-        icon: SnowIcon,
-      },
-      {
-        title: "Weaving",
-        desc: "Gentle, rhythmic weaving, including our own Christmas stockings.",
-        icon: CardiganIcon,
-      },
-      {
-        title: "Christmas Crafts",
-        desc: "Relaxed sessions to make something festive and chat along the way.",
-        icon: ScissorIcon,
-      },
-      {
-        title: "Festive Colouring",
-        desc: "A calm afternoon of colouring with a Christmas theme.",
-        icon: PencilIcon,
-      },
-      {
-        title: "Wrapping Christmas Boxes",
-        desc: "Paper, ribbon and bows: a familiar festive job enjoyed together.",
-        icon: GiftIcon,
-      },
-      {
-        title: "Making Mince Pies",
-        desc: "Baking a Christmas favourite, with all the smells that bring back memories.",
-        icon: PieIcon,
-      },
-    ],
-  },
-  {
-    title: "Games & Puzzles",
-    desc: "Friendly fun that keeps minds active and brings plenty of laughter.",
-    activities: [
-      {
-        title: "Board Games",
-        desc: "Classic board games, Giant Snakes & Ladders and a Boxing Day games morning.",
-        icon: DiceIcon,
-      },
-      {
-        title: "Balloon Games",
-        desc: "Light, playful movement that everyone can enjoy from their chair.",
-        icon: BalloonsIcon,
-      },
-      {
-        title: "Quizzes & Word Puzzles",
-        desc: "ABC quizzes and word puzzles to enjoy together or at your own pace.",
-        icon: PuzzleIcon,
-      },
-      {
-        title: "Digital Tablet",
-        desc: "Games, music and pictures to explore on our digital tablet.",
-        icon: Tablet01Icon,
-      },
-    ],
-  },
-  {
-    title: "Animals & Comfort",
-    desc: "Gentle visits and quiet moments that bring comfort and conversation.",
-    activities: [
-      {
-        title: "Digby the Pony",
-        desc: "A visit from Digby, always a favourite for a stroke and a smile.",
-        icon: HorseHeadIcon,
-      },
-      {
-        title: "Rosie Pet Therapy",
-        desc: "Time with Rosie, our visiting therapy dog, for company and comfort.",
-        icon: HeartHandshakeIcon,
-      },
-      {
-        title: "Reborn Babies",
-        desc: "Lifelike baby dolls to hold and care for, which many people find soothing.",
-        icon: Baby01Icon,
-      },
-      {
-        title: "Reminiscence Boxes",
-        desc: "Familiar objects that spark happy memories and lovely conversations.",
-        icon: Archive02Icon,
-      },
-    ],
-  },
-  {
-    title: "Pampering & Everyday Life",
-    desc: "Familiar routines and a little treat.",
-    activities: [
-      {
-        title: "Manicures",
-        desc: "Relaxed pampering with a choice of colours and time to chat.",
-        icon: HandHeartIcon,
-      },
-      {
-        title: "Hairdresser",
-        desc: "A visit to our in-house salon to look and feel your best.",
-        icon: HairDryerIcon,
-      },
-      {
-        title: "Household Tasks",
-        desc: "Familiar jobs such as towel folding that bring purpose and satisfaction.",
-        icon: TowelsIcon,
-      },
-      {
-        title: "Christmas Traditions",
-        desc: "Talking about Christmas stockings and the traditions we grew up with.",
-        icon: BubbleChatIcon,
-      },
-    ],
-  },
-  {
-    title: "All Year Round",
-    desc: "What residents enjoy throughout the year.",
-    activities: [
-      {
-        title: "TNG On Tour",
-        desc: "Days out on our own minibus to Amberley Museum, Swanbourne Lake, Shoreham Airport and Brighton.",
-        icon: Bus01Icon,
-      },
-      {
-        title: "Gentle Exercise",
-        desc: "Light, seated exercise sessions that help residents stay mobile and full of energy.",
-        icon: Yoga02Icon,
-      },
-      {
-        title: "Arts & Crafts",
-        desc: "Relaxed, creative sessions where residents can paint, make and chat.",
-        icon: PaintBoardIcon,
-      },
-      {
-        title: "Flower Arranging",
-        desc: "A gentle, creative activity with colour and scent.",
-        icon: FlowerIcon,
-      },
-      {
-        title: "Outdoor Time",
-        desc: "Fresh air, flowers and sunshine in our secure garden and on the decking.",
-        icon: Sun01Icon,
-      },
-      {
-        title: "Birthday Celebrations",
-        desc: "Every birthday is celebrated with cake, friends and family.",
-        icon: BirthdayCakeIcon,
-      },
-      {
-        title: "Garden Parties & BBQs",
-        desc: "Summer get-togethers for residents, families and staff.",
-        icon: BbqGrillIcon,
-      },
-      {
-        title: "Family Time",
-        desc: "Families are always welcome to join in, stay for a meal or sit together in the garden.",
-        icon: UserGroupIcon,
-      },
-    ],
-  },
+// One icon per month, January to December.
+const MONTH_ICONS = [
+  SnowIcon,
+  FavouriteIcon,
+  Plant02Icon,
+  FlowerPotIcon,
+  FlowerIcon,
+  BeachIcon,
+  ShellfishIcon,
+  Sun03Icon,
+  Apple01Icon,
+  PumpkinIcon,
+  LaurelWreath01Icon,
+  PineTreeIcon,
 ];
 
-const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const weekdayOf = (date) =>
-  new Date(Date.UTC(planMonth.year, planMonth.month - 1, date)).getUTCDay();
+// The regular highlights, each with its own colour and icon in the calendar.
+const HIGHLIGHTS = {
+  drumming: {
+    label: "Drumming",
+    icon: DrumIcon,
+    match: (day) => day.am === "Drumming",
+    solid: "bg-[#5C8A2B]",
+    text: "text-[#4F7326]",
+    tint: "bg-[#F0F8EA]",
+  },
+  rosie: {
+    label: "Rosie, pet therapy",
+    icon: HeartHandshakeIcon,
+    match: (day) => Boolean(day.rosie),
+    solid: "bg-[#7A55BD]",
+    text: "text-[#6E4EA7]",
+    tint: "bg-[#F6F0FF]",
+  },
+  entertainment: {
+    label: "Live entertainment",
+    icon: Mic01Icon,
+    match: (day) => Boolean(day.guest) && day.guest !== BALLROOM,
+    solid: "bg-[#3F75BA]",
+    text: "text-[#3568AA]",
+    tint: "bg-[#EEF5FF]",
+  },
+  ballroom: {
+    label: BALLROOM,
+    icon: MusicNoteSquare01Icon,
+    match: (day) => day.guest === BALLROOM,
+    solid: "bg-[#C9557A]",
+    text: "text-[#B14E6B]",
+    tint: "bg-[#FFF0F4]",
+  },
+};
+const highlightsOf = (day) => Object.keys(HIGHLIGHTS).filter((key) => HIGHLIGHTS[key].match(day));
 
-function ActivityCard({ item, theme }) {
+// 0 = Monday
+const weekdayOf = (month, date) => (new Date(Date.UTC(planYear, month, date)).getUTCDay() + 6) % 7;
+
+// Today's month and date, or null outside the plan's year.
+function usePlanDay() {
+  const [year, month, date] = (useToday() ?? "0-0-0").split("-").map(Number);
+  return year === planYear ? { month: month - 1, date } : null;
+}
+
+function Entry({ label, highlight, children }) {
+  const style = HIGHLIGHTS[highlight];
   return (
-    <div
-      className={`group relative flex min-h-[270px] flex-col overflow-hidden rounded-[28px] border ${theme.border} bg-gradient-to-br ${theme.color} p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)]`}
-    >
-      {/* Large Background Icon */}
-      <div className="absolute -bottom-5 -right-5 opacity-[0.02] transition-all duration-500 group-hover:opacity-[0.1]">
-        <HugeiconsIcon icon={item.icon} size={140} className={theme.text} strokeWidth={1.2} />
-      </div>
-
-      <div
-        className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl ${theme.iconBg} shadow-lg shadow-black/5`}
+    <div>
+      {label && <p className="text-xs font-semibold text-[#6d5b8c]">{label}</p>}
+      <p
+        className={`flex items-start gap-1.5 text-[15px] leading-snug ${
+          style ? `font-semibold ${style.text}` : "text-[#3d315b]"
+        }`}
       >
-        <HugeiconsIcon icon={item.icon} size={28} color="white" strokeWidth={1.8} />
-      </div>
-
-      <h4 className={`relative z-10 mt-6 text-xl font-semibold leading-snug ${theme.text}`}>
-        {item.title}
-      </h4>
-      <p className="relative z-10 mt-3 text-[15px] leading-7 text-[#665F57]">{item.desc}</p>
+        {style && <HugeiconsIcon icon={style.icon} size={17} className="mt-px shrink-0" />}
+        {children}
+      </p>
     </div>
   );
 }
 
-function PlanEntry({ label, entry, className }) {
-  if (!entry) return null;
+function DayEntries({ day }) {
   return (
-    <div className="mt-3">
-      <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${className}`}>{label}</span>
-      <p className="mt-1.5 text-sm leading-snug text-[#3d315b]">{entry}</p>
+    <div className="space-y-2.5">
+      {day.guest && (
+        <Entry highlight={day.guest === BALLROOM ? "ballroom" : "entertainment"}>{day.guest}</Entry>
+      )}
+      {day.rosie && <Entry highlight="rosie">Rosie, pet therapy</Entry>}
+      {day.am && (
+        <Entry label="Morning" highlight={day.am === "Drumming" ? "drumming" : undefined}>
+          {day.am}
+        </Entry>
+      )}
+      {day.pm && <Entry label="Afternoon">{day.pm}</Entry>}
+      {day.also && <Entry label="Also">{day.also}</Entry>}
     </div>
   );
 }
 
-function MonthPlan() {
+// Large screens: the full month, with every activity written on its day.
+function FullCalendar({ month, days, todayDate }) {
   return (
-    <div className="mt-6 rounded-[28px] border border-[#eadcff] bg-[#faf7ff] p-4 sm:p-6">
-      <div className="hidden grid-cols-7 gap-3 pb-3 text-center text-sm font-semibold text-[#7c3aed] xl:grid">
-        {WEEKDAYS.map((day) => (
-          <span key={day}>{day}</span>
+    <div className="hidden overflow-hidden rounded-[28px] border border-[#eadcff] bg-white lg:block">
+      <div className="grid grid-cols-7 bg-[#7c3aed] text-center text-sm font-semibold text-white">
+        {WEEKDAYS.map((name) => (
+          <span key={name} className="py-3">
+            {name}
+          </span>
         ))}
       </div>
-      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
-        {activityPlan.map(({ date, am, pm }, i) => (
-          <li
-            key={date}
-            // On wide screens the first day starts under its own weekday.
-            style={i === 0 ? { "--start": weekdayOf(date) + 1 } : undefined}
-            className={`rounded-2xl border border-[#eadcff] bg-white p-4 xl:p-3 ${
-              i === 0 ? "xl:col-start-[var(--start)]" : ""
-            }`}
-          >
-            <p className="font-semibold text-[#2d1b4e]">
-              <span className="text-xl">{date}</span>
-              <span className="ml-2 text-sm text-[#6d5b8c] xl:sr-only">
-                {WEEKDAYS[weekdayOf(date)]}
-              </span>
-            </p>
-            <PlanEntry label="AM" entry={am} className="bg-[#FFF3C4] text-[#7A5200]" />
-            <PlanEntry label="PM" entry={pm} className="bg-[#FCE1EC] text-[#9D2F5C]" />
-          </li>
+      <ol className="grid grid-cols-7 gap-px bg-[#eadcff]">
+        {Array.from({ length: weekdayOf(month, 1) }, (_, i) => (
+          <li key={`before-${i}`} aria-hidden="true" className="bg-[#faf7ff]" />
+        ))}
+        {days.map((day, i) => {
+          const date = i + 1;
+          const tint = HIGHLIGHTS[highlightsOf(day)[0]]?.tint ?? "bg-white";
+          return (
+            <li key={date} className="bg-white">
+              <div
+                className={`h-full min-h-[150px] p-3 ${tint}`}
+              >
+                <p className="mb-2 flex items-center gap-2 text-lg font-semibold text-[#2d1b4e]">
+                  <span className="sr-only">{WEEKDAYS[weekdayOf(month, date)]}</span>
+                  <span
+                    className={
+                      date === todayDate
+                        ? "flex h-8 w-8 items-center justify-center rounded-full bg-purple-600 text-white"
+                        : ""
+                    }
+                  >
+                    {date}
+                  </span>
+                  {date === todayDate && <span className="text-sm text-purple-700">Today</span>}
+                </p>
+                <DayEntries day={day} />
+              </div>
+            </li>
+          );
+        })}
+        {Array.from({ length: 6 - weekdayOf(month, days.length) }, (_, i) => (
+          <li key={`after-${i}`} aria-hidden="true" className="bg-[#faf7ff]" />
         ))}
       </ol>
     </div>
   );
 }
 
+// Phones and tablets: a small calendar. Tapping a date shows that day's activities.
+function CompactCalendar({ month, days, todayDate, selected, onSelect }) {
+  return (
+    <div className="lg:hidden">
+      <div className="rounded-[28px] border border-[#eadcff] bg-white p-3 sm:p-5">
+        <div className="grid grid-cols-7 pb-2 text-center text-xs font-semibold text-[#7c3aed] sm:text-sm">
+          {WEEKDAYS.map((name) => (
+            <abbr key={name} title={name} className="no-underline">
+              {name.slice(0, 3)}
+            </abbr>
+          ))}
+        </div>
+        <div className="grid grid-cols-7 gap-1 sm:gap-2">
+          {days.map((day, i) => {
+            const date = i + 1;
+            const keys = highlightsOf(day);
+            const on = date === selected;
+            return (
+              <button
+                key={date}
+                type="button"
+                aria-pressed={on}
+                aria-label={[
+                  `${WEEKDAYS[weekdayOf(month, date)]} ${date} ${activityPlan[month].name}`,
+                  ...keys.map((key) => HIGHLIGHTS[key].label),
+                ].join(", ")}
+                onClick={() => onSelect(date)}
+                style={i === 0 ? { gridColumnStart: weekdayOf(month, 1) + 1 } : undefined}
+                className={`flex h-12 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-base font-semibold transition-all duration-200 sm:h-14 ${
+                  on
+                    ? "bg-purple-600 text-white"
+                    : `${HIGHLIGHTS[keys[0]]?.tint ?? "bg-[#faf7ff]"} text-[#2d1b4e] ${
+                        date === todayDate ? "ring-2 ring-purple-500" : ""
+                      }`
+                }`}
+              >
+                {date}
+                <span className="flex h-1.5 gap-1">
+                  {keys.map((key) => (
+                    <span
+                      key={key}
+                      className={`h-1.5 w-1.5 rounded-full ${on ? "bg-white" : HIGHLIGHTS[key].solid}`}
+                    />
+                  ))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div aria-live="polite" className="mt-4 rounded-[28px] border border-[#eadcff] bg-[#faf7ff] p-5">
+        <p className="mb-3 text-lg font-semibold text-[#2d1b4e]">
+          {WEEKDAYS[weekdayOf(month, selected)]} {selected} {activityPlan[month].name}
+          {selected === todayDate && <span className="ml-2 text-sm text-purple-700">Today</span>}
+        </p>
+        <DayEntries day={days[selected - 1]} />
+      </div>
+    </div>
+  );
+}
+
 export default function Activities() {
-  const [active, setActive] = useState(0);
-  const [showPlan, setShowPlan] = useState(false);
+  const today = usePlanDay();
+  const [pickedMonth, setPickedMonth] = useState(null);
+  const [pickedDate, setPickedDate] = useState(null);
   const tabsRef = useRef(null);
 
-  function goTo(i) {
-    setActive(i);
+  // Opens on the current month during the plan's year, otherwise on January.
+  const month = pickedMonth ?? today?.month ?? 0;
+  const todayDate = today?.month === month ? today.date : null;
+  const { name, theme, summary, days } = activityPlan[month];
 
-    // Centre the tab in the line. Scrolls the line only, never the page.
+  // Keep the chosen month's tab in view. Scrolls the line only, never the page.
+  useEffect(() => {
     const line = tabsRef.current;
-    const tab = line.children[i];
+    const tab = line.children[month];
     line.scrollTo({
       left: tab.offsetLeft - (line.clientWidth - tab.offsetWidth) / 2,
-      behavior: "smooth",
+      behavior: pickedMonth === null ? "instant" : "smooth",
     });
+  }, [month, pickedMonth]);
+
+  function goTo(i) {
+    setPickedMonth(i);
+    setPickedDate(null);
   }
 
   return (
@@ -402,7 +266,7 @@ export default function Activities() {
       <div className="mx-auto max-w-[1328px] px-4 sm:px-6">
         <div className="mb-10">
           <span className="inline-flex items-center rounded-full border border-purple-100 bg-white px-4 py-2 text-sm font-medium text-purple-600 shadow-sm">
-            {planMonth.name} {planMonth.year} Activity Plan
+            {planYear} Activity Programme
           </span>
 
           <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-[#2F2A24] md:text-5xl">
@@ -411,13 +275,13 @@ export default function Activities() {
           </h2>
 
           <p className="mt-5 text-base leading-8 text-[#6B6257] md:text-lg">
-            Nirali Patel, our Activities Coordinator, and the team bring something to look
-            forward to every day. Join us for a month of fun, creativity and festive
-            activities at The New Grange.
+            Nirali Patel, our Activities Coordinator, and the team plan something to look forward
+            to every day of the year, with drumming every Tuesday morning and a visit from Rosie,
+            our pet therapy dog, every other Thursday. Choose a month to see what&apos;s on.
           </p>
         </div>
 
-        {/* Section tabs: one line, with an underline that slides to the chosen tab */}
+        {/* Month tabs: one line, with an underline that slides to the chosen month */}
         <MotionConfig reducedMotion="user">
           <div className="relative mb-8 border-b border-[#eadcff]">
             <motion.div
@@ -425,18 +289,18 @@ export default function Activities() {
               layoutScroll
               className="relative flex gap-7 overflow-x-auto pr-16 [scrollbar-width:none] max-xl:[mask-image:linear-gradient(to_right,black_82%,transparent)] xl:justify-between xl:gap-4 xl:pr-0"
             >
-              {sections.map((section, i) => (
+              {activityPlan.map((item, i) => (
                 <button
-                  key={section.title}
+                  key={item.name}
                   type="button"
-                  aria-pressed={active === i}
+                  aria-pressed={month === i}
                   onClick={() => goTo(i)}
                   className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-4 pt-2 text-base font-semibold transition-colors duration-300 ${
-                    active === i ? "text-[#7c3aed]" : "text-[#6d5b8c] hover:text-[#2d1b4e]"
+                    month === i ? "text-[#7c3aed]" : "text-[#6d5b8c] hover:text-[#2d1b4e]"
                   }`}
                 >
-                  {section.title}
-                  {active === i && (
+                  {item.name}
+                  {month === i && (
                     <motion.span
                       layoutId="activity-tab-underline"
                       className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-purple-600"
@@ -449,57 +313,35 @@ export default function Activities() {
           </div>
         </MotionConfig>
 
-        <div key={active} aria-live="polite" className="activity-section mb-6">
-          <h3 className="text-2xl font-semibold text-[#2d1b4e]">{sections[active].title}</h3>
-          <p className="mt-2 text-[#6B6257]">{sections[active].desc}</p>
-        </div>
-
-        {/* Every section stays in the page for search engines; only one is shown */}
-        {sections.map((section, i) => (
-          <div
-            key={section.title}
-            role="group"
-            aria-label={section.title}
-            hidden={active !== i}
-            className="activity-section"
-          >
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {section.activities.map((item, n) => (
-                <ActivityCard
-                  key={item.title}
-                  item={item}
-                  theme={THEME_ORDER[(i + n) % THEME_ORDER.length]}
-                />
-              ))}
+        <div key={month} className="activity-section">
+          <div className="mb-6 flex items-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-purple-600 text-white">
+              <HugeiconsIcon icon={MONTH_ICONS[month]} size={28} strokeWidth={1.8} />
             </div>
-          </div>
-        ))}
-
-        {/* Day-by-day plan */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[28px] border border-[#eadcff] bg-[#faf7ff] px-5 py-6 sm:px-7 lg:flex-row lg:items-center">
-          <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 min-w-[56px] items-center justify-center rounded-2xl border border-purple-200 bg-white">
-              <HugeiconsIcon size={30} icon={Calendar03Icon} />
-            </div>
-            <div>
+            <div aria-live="polite">
               <h3 className="text-2xl font-semibold text-[#2d1b4e]">
-                What&apos;s On in {planMonth.name}
+                {name} {planYear}: {theme}
               </h3>
-              <p className="mt-2 text-sm text-[#6d5b8c] sm:text-base">
-                See the full plan, morning and afternoon, for every day of the month.
-              </p>
+              <p className="mt-1 text-[#6B6257]">{summary}</p>
             </div>
           </div>
-          <button
-            type="button"
-            aria-expanded={showPlan}
-            onClick={() => setShowPlan((v) => !v)}
-            className="shrink-0 cursor-pointer rounded-full bg-purple-600 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-[2px] hover:shadow-lg"
-          >
-            {showPlan ? "Hide Full Plan" : "View Full Plan"}
-          </button>
+
+          <FullCalendar month={month} days={days} todayDate={todayDate} />
+          <CompactCalendar
+            month={month}
+            days={days}
+            todayDate={todayDate}
+            selected={pickedDate ?? todayDate ?? 1}
+            onSelect={setPickedDate}
+          />
         </div>
-        {showPlan && <MonthPlan />}
+
+        <p className="mt-6 leading-7 text-[#6B6257]">
+          We also enjoy gardening, baking, creative activities, sensory sessions, reminiscence and
+          quiet one-to-one time. Every activity is adapted to residents&apos; interests, abilities
+          and preferences, and joining in is always a choice. Entertainers and dates may change, so
+          please check with us before you visit.
+        </p>
       </div>
     </section>
   );

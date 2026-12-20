@@ -50,7 +50,7 @@ export default function CtaOther() {
             src={Bg}
             alt="The New Grange dementia care home"
             fill
-            priority
+            sizes="(max-width: 1279px) 100vw, 1280px"
             className="object-cover"
           />
 

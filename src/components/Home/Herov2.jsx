@@ -53,6 +53,20 @@ function Herov2() {
 
   useEffect(() => { setMounted(true); }, []);
 
+  // Play the background video only while it is on screen, so it does not use
+  // data, battery or processing power while visitors read the rest of the page.
+  const heroVideoRef = useRef(null);
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !showVideoModal) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [showVideoModal]);
+
   function handlePlayClick(e) {
     e.preventDefault();
     e.stopPropagation();
@@ -198,7 +212,7 @@ const videoModal = showVideoModal ? (
 
         {/* Flower decor */}
         <div className="absolute top-50 md:top-38 right-2 md:right-10 pointer-events-none opacity-40 z-0 scale-110">
-          <Image src={Flower} alt="Decorative floral element" className="w-25 md:w-32" priority />
+          <Image src={Flower} alt="Decorative floral element" className="w-25 md:w-32" sizes="128px" />
         </div>
 
         {/* ── Video + Form ── */}
@@ -210,7 +224,8 @@ const videoModal = showVideoModal ? (
           <div className="relative lg:flex-1">
             <video
               className="w-full h-80 sm:h-96 lg:h-full object-cover"
-              autoPlay muted loop playsInline preload="metadata"
+              ref={heroVideoRef}
+              muted loop playsInline preload="none"
               poster="/assets/IMG/EXT/Home.webp"
             >
               <source src="/assets/video/NewGrange.mp4"  type="video/mp4" />

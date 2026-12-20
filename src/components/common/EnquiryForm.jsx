@@ -4,6 +4,10 @@ import { useId, useState } from "react";
 import TurnstileCaptcha from "./TurnstileCaptcha";
 import { ENQUIRY_REASONS } from "@/lib/site";
 
+// Today in the UK as YYYY-MM-DD, so a visit cannot be requested for a past date.
+const todayInUk = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+
 const EMPTY = { fullName: "", contact: "", message: "" };
 
 // One short enquiry form shared by every page. It deliberately asks for no
@@ -16,12 +20,16 @@ export default function EnquiryForm({
   buttonLabel = "Send Enquiry",
   showLabels = false,
   requireConsent = false,
+  // Extra questions for a dedicated form; these replace the "reason" question.
+  fields,
+  successAlert = true,
   onSuccess,
 }) {
   const id = useId();
   const [form, setForm] = useState(EMPTY);
   const [method, setMethod] = useState("Phone");
   const [reason, setReason] = useState(initialReason);
+  const [extra, setExtra] = useState({});
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [token, setToken] = useState("");
@@ -52,6 +60,7 @@ export default function EnquiryForm({
           email: byPhone ? "" : form.contact,
           reason: ENQUIRY_REASONS.find((r) => r.key === reason)?.label,
           message: form.message,
+          ...extra,
           turnstileToken: token,
         }),
       });
@@ -62,9 +71,10 @@ export default function EnquiryForm({
         return;
       }
 
-      alert("Thank you! Your enquiry has been received.");
+      if (successAlert) alert("Thank you! Your enquiry has been received.");
       setForm(EMPTY);
       setReason("");
+      setExtra({});
       setConsent(false);
       onSuccess?.();
     } catch (error) {
@@ -145,27 +155,63 @@ export default function EnquiryForm({
         />
       </div>
 
-      <div>
-        <label htmlFor={`${id}-reason`} className={labelClass}>
-          Reason for enquiry
-        </label>
-        <select
-          id={`${id}-reason`}
-          required
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          className={inputClass}
-        >
-          <option value="" disabled>
+      {fields?.map(({ name, label, required, options, type }) => {
+        const props = {
+          id: `${id}-${name}`,
+          required,
+          value: extra[name] ?? "",
+          onChange: (e) =>
+            setExtra((prev) => ({ ...prev, [name]: e.target.value })),
+          className: inputClass,
+        };
+        return (
+          <div key={name}>
+            <label htmlFor={props.id} className={labelClass}>
+              {label}
+            </label>
+            {options ? (
+              <select {...props}>
+                <option value="" disabled={required}>
+                  Please choose
+                </option>
+                {options.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                {...props}
+                type={type}
+                min={type === "date" ? todayInUk() : undefined}
+              />
+            )}
+          </div>
+        );
+      })}
+
+      {!fields && (
+        <div>
+          <label htmlFor={`${id}-reason`} className={labelClass}>
             Reason for enquiry
-          </option>
-          {ENQUIRY_REASONS.map((r) => (
-            <option key={r.key} value={r.key}>
-              {r.label}
+          </label>
+          <select
+            id={`${id}-reason`}
+            required
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            className={inputClass}
+          >
+            <option value="" disabled>
+              Reason for enquiry
             </option>
-          ))}
-        </select>
-      </div>
+            {ENQUIRY_REASONS.map((r) => (
+              <option key={r.key} value={r.key}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div>
         <label htmlFor={`${id}-message`} className={labelClass}>

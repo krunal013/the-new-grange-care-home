@@ -19,7 +19,8 @@ export const CQC = {
   url: "https://www.cqc.org.uk/location/1-131448689",
 };
 
-// Links that open the contact form with the right reason already chosen.
+// The first two open their own form in the side drawer (src/ui/EnquiryDrawer.jsx).
+// REFERRAL_URL opens the contact page with that reason already chosen.
 export const BOOK_VISIT_URL = "/contact-us?reason=visit";
 export const CHECK_AVAILABILITY_URL = "/contact-us?reason=availability";
 export const REFERRAL_URL = "/contact-us?reason=referral";

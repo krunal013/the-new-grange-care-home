@@ -1,61 +1,174 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MotionConfig, motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   MenuRestaurantIcon,
+  SnowIcon,
   SpoonAndForkIcon,
-} from "@hugeicons/core-free-icons/index";
-import { everyDay, weekCommencing, weeklyMenu } from "@/components/Data/weeklyMenu";
+  Sun03Icon,
+} from "@hugeicons/core-free-icons";
+import { drinks, everyDay, menus, summerMonths } from "@/components/Data/weeklyMenu";
+import { useToday } from "@/lib/useToday";
 
-function MealRow({ label, children }) {
+const SEASONS = [
+  { key: "summer", label: "Summer", icon: Sun03Icon },
+  { key: "winter", label: "Winter", icon: SnowIcon },
+];
+
+const isSummer = (month) => month >= summerMonths.from && month <= summerMonths.to;
+
+// One meal: its name, then the dishes
+function Meal({ label, className = "", children }) {
   return (
-    <div className="py-4 border-b border-[#eadcff] last:border-b-0">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7c3aed]">
-        {label}
-      </span>
-      <div className="mt-1.5 space-y-1 text-sm sm:text-[15px] leading-relaxed text-[#3d315b]">
-        {children}
-      </div>
+    <div className={`bg-white p-5 sm:p-6 ${className}`}>
+      <h5 className="text-sm font-semibold text-[#7c3aed]">{label}</h5>
+      <div className="mt-2">{children}</div>
     </div>
   );
 }
 
-const Or = () => <span className="italic text-[#6d5b8c]">or </span>;
-
-function DayCard({ menu }) {
+function Extra({ label, children }) {
   return (
-    <div className="rounded-[24px] border border-[#eadcff] bg-white px-5 py-2 sm:px-6">
-      <h5 className="pt-4 text-lg font-semibold text-[#2d1b4e]">{menu.day}</h5>
-      <MealRow label="Breakfast">
-        <p>{menu.breakfast}</p>
-      </MealRow>
-      <MealRow label="Lunch">
-        <p className="font-medium">{menu.lunch}</p>
-        <p className="font-medium">
-          <Or />
-          {menu.secondChoice}
-        </p>
-        <p className="text-[#6d5b8c]">Vegetables: {menu.vegetables}</p>
-        <p className="text-[#6d5b8c]">Potatoes: {menu.potatoes}</p>
-      </MealRow>
-      <MealRow label="Lunchtime sweet">
-        <p>{menu.sweet}</p>
+    <div>
+      <dt className="text-sm text-[#6d5b8c]">{label}</dt>
+      <dd className="text-base text-[#3d315b]">{children}</dd>
+    </div>
+  );
+}
+
+function WeeklyMenu() {
+  const today = useToday();
+  const [pickedSeason, setPickedSeason] = useState(null);
+  const [pickedDay, setPickedDay] = useState(null);
+  const tabsRef = useRef(null);
+
+  // Opens on the current season and on today, until the visitor chooses.
+  const season = pickedSeason ?? (today && isSummer(Number(today.slice(5, 7))) ? "summer" : "winter");
+  const todayIndex = today ? (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7 : null;
+  const dayIndex = pickedDay ?? todayIndex ?? 0;
+  const { name, summary, days } = menus[season];
+  const menu = days[dayIndex];
+
+  // Keep the chosen day's tab in view. Scrolls the line only, never the page.
+  useEffect(() => {
+    const line = tabsRef.current;
+    const tab = line.children[dayIndex];
+    line.scrollTo({
+      left: tab.offsetLeft - (line.clientWidth - tab.offsetWidth) / 2,
+      behavior: pickedDay === null ? "instant" : "smooth",
+    });
+  }, [dayIndex, pickedDay]);
+
+  return (
+    <div className="p-5 md:p-8">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <div aria-live="polite">
+          <h4 className="text-2xl font-semibold text-[#2d1b4e] sm:text-3xl">{name}</h4>
+          <p className="mt-1 text-[#6d5b8c]">{summary}</p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Choose a season"
+          className="flex shrink-0 gap-1 rounded-2xl border border-[#eadcff] bg-white p-1"
+        >
+          {SEASONS.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              aria-pressed={season === item.key}
+              onClick={() => setPickedSeason(item.key)}
+              className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-semibold transition-colors duration-300 ${
+                season === item.key
+                  ? "bg-purple-600 text-white"
+                  : "text-[#6d5b8c] hover:text-[#2d1b4e]"
+              }`}
+            >
+              <HugeiconsIcon icon={item.icon} size={19} />
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Day tabs: one line, with an underline that slides to the chosen day */}
+      <MotionConfig reducedMotion="user">
+        <div className="mt-5 border-b border-[#eadcff]">
+          <motion.div
+            ref={tabsRef}
+            layoutScroll
+            className="relative flex gap-7 overflow-x-auto pr-16 [scrollbar-width:none] max-lg:[mask-image:linear-gradient(to_right,black_82%,transparent)] lg:justify-between lg:pr-0"
+          >
+            {days.map(({ day }, i) => (
+              <button
+                key={day}
+                type="button"
+                aria-pressed={dayIndex === i}
+                onClick={() => setPickedDay(i)}
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap pb-4 pt-2 text-base font-semibold transition-colors duration-300 ${
+                  dayIndex === i ? "text-[#7c3aed]" : "text-[#6d5b8c] hover:text-[#2d1b4e]"
+                }`}
+              >
+                {day}
+                {dayIndex === i && (
+                  <motion.span
+                    layoutId="menu-day-underline"
+                    className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-purple-600"
+                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                  />
+                )}
+              </button>
+            ))}
+          </motion.div>
+        </div>
+      </MotionConfig>
+
+      {/* The chosen day */}
+      <div
+        key={`${season}-${dayIndex}`}
+        role="group"
+        aria-label={`${menu.day}, ${name}`}
+        className="activity-section mt-5 grid gap-px overflow-hidden rounded-[24px] border border-[#eadcff] bg-[#eadcff] lg:grid-cols-[1fr_2.4fr_1.2fr]"
+      >
+        <Meal label="Breakfast">
+          <p className="text-lg font-semibold text-[#2d1b4e]">{menu.breakfast}</p>
+        </Meal>
+
+        <Meal label="Lunch">
+          <p className="text-lg font-semibold text-[#2d1b4e]">
+            {menu.lunch} <span className="font-normal italic text-[#6d5b8c]">or</span>{" "}
+            {menu.secondChoice}
+          </p>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-5">
+            <Extra label="Vegetables">{menu.vegetables}</Extra>
+            <Extra label="Potatoes or side">{menu.side}</Extra>
+            <Extra label="Pudding">{menu.pudding}</Extra>
+          </dl>
+        </Meal>
+
+        <Meal label="Supper">
+          <p className="text-lg font-semibold text-[#2d1b4e]">{menu.supper}</p>
+          <dl className="mt-4">
+            <Extra label="Pudding">{menu.supperPudding}</Extra>
+          </dl>
+        </Meal>
+      </div>
+
+      <div className="mt-5 space-y-1.5 text-[15px] leading-relaxed text-[#6d5b8c]">
         <p>
-          <Or />
-          {menu.coldSweet} <span className="text-[#6d5b8c]">(cold sweet)</span>
+          <span className="font-semibold text-[#2d1b4e]">Available every day:</span> {everyDay}
         </p>
-      </MealRow>
-      <MealRow label="Afternoon cake">
-        <p>{everyDay.afternoonCake}</p>
-      </MealRow>
-      <MealRow label="Supper">
-        <p>{menu.supper}</p>
         <p>
-          <Or />
-          {everyDay.supperAlternative}
+          <span className="font-semibold text-[#2d1b4e]">Drinks:</span> {drinks}
         </p>
-      </MealRow>
+        <p>
+          This is an example weekly menu. Meals can be adapted to individual dietary needs and
+          preferences, including vegetarian, gluten-free, diabetic, low-fat and low-sodium diets, and
+          residents can eat in the dining room, the lounge or their own room.
+        </p>
+      </div>
     </div>
   );
 }
@@ -127,9 +240,9 @@ export default function DiningMenu() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-2">
           <div className="rounded-[32px] border border-[#eadcff] bg-[#faf7ff] overflow-hidden">
             {/* TOP HEADER */}
-            <div className="text-center px-6 py-10 sm:py-14 border-b border-[#eadcff]">
+            <div className="text-center px-6 py-8 border-b border-[#eadcff]">
               <span className="text-[11px] tracking-[0.25em] uppercase text-[#7c3aed]">
-                Our Weekly Menu
+                Our Seasonal Menus
               </span>
 
               <h3 className="mt-3 text-3xl lg:text-5xl font-semibold text-[#2d1b4e]">
@@ -141,45 +254,12 @@ export default function DiningMenu() {
 
               <p className="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-[#6d5b8c] leading-relaxed">
                 Home-cooked breakfast, lunch and supper, with two main choices at
-                lunchtime, home-made cakes every afternoon, and a menu that changes
-                regularly to keep mealtimes interesting.
+                lunchtime, home-made cakes every afternoon, and menus that change with
+                the seasons.
               </p>
             </div>
 
-            {/* DAY CARDS */}
-            <div className="p-5 md:p-8 space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] tracking-[0.22em] uppercase text-[#7c3aed]">
-                    On the table
-                  </span>
-
-                  <h4 className="mt-2 text-2xl sm:text-3xl font-semibold text-[#2d1b4e]">
-                    Week commencing {weekCommencing}
-                  </h4>
-                </div>
-
-                <span className="rounded-full bg-white border border-[#eadcff] px-4 py-2 text-sm font-semibold text-[#7c3aed]">
-                  {everyDay.cereals}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                {weeklyMenu.map((menu) => (
-                  <DayCard key={menu.day} menu={menu} />
-                ))}
-              </div>
-
-              <p className="text-xs sm:text-sm text-[#6d5b8c] text-center pt-2">
-                Every meal comes with a choice of drinks: tea, coffee, squash or
-                water. We stop for coffee in the morning and tea in the
-                afternoon, with home-made cake, biscuits and fresh fruit, and
-                there are snacks for anyone who is peckish in between.
-                Vegetarian, gluten-free, diabetic, low-fat, low-sodium and
-                other special diets are all catered for, and residents can eat in
-                the dining room, the lounge or their own room.
-              </p>
-            </div>
+            <WeeklyMenu />
 
             {/* FOOD GALLERY */}
             <div className="border-t border-[#eadcff] px-6 py-10 sm:px-8 sm:py-12">

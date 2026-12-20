@@ -35,7 +35,7 @@ const sections = [
 
   {
     title: ["A Room That ", "Feels", " Like Theirs"],
-    desc: "48 comfortable bedrooms, some with double occupancy, and welcoming lounges designed to feel familiar, safe and homely.",
+    desc: "Comfortable bedrooms, some with double occupancy, and welcoming lounges designed to feel familiar, safe and homely.",
     img: Room,
     features: [
       {
@@ -294,7 +294,7 @@ const LifeSection = () => {
                 }`}
               >
                 <Image
-                  src={item.img}
+                  src={item.img} sizes="(max-width: 1023px) 100vw, 620px"
                   alt={item.title.join("")}
                   fill
                   className="object-cover"

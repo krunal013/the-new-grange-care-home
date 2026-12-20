@@ -295,7 +295,7 @@ const diningData = [
           {/* RIGHT */}
           <FadeUp delay="delay-300">
             <p className="text-[#5b4b7a] lg:mt-10 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl lg:pt-10">
-              From 48 personalised bedrooms and cosy lounges to our reminiscence
+              From personalised bedrooms and cosy lounges to our reminiscence
               room, hair salon and secure garden, every corner of The New Grange
               is designed to help your loved one feel relaxed, confident and
               truly at home.

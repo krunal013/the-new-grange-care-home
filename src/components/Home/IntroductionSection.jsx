@@ -52,7 +52,7 @@ const IntroductionSection = () => {
           <div className="reveal relative w-full h-[300px] md:h-[420px]">
             <div className="relative w-full h-full rounded-[18px] overflow-hidden shadow-lg">
               <Image
-                src={Ext}
+                src={Ext} sizes="(max-width: 767px) 100vw, 50vw"
                 alt="The New Grange dementia care home in Worthing"
                 fill
                 className="object-cover"
@@ -90,7 +90,7 @@ const IntroductionSection = () => {
           <div className="reveal relative h-full min-h-[500px]">
             <div className="relative w-full h-full rounded-[30px] overflow-hidden shadow-lg">
               <Image
-                src={Ext}
+                src={Ext} sizes="(max-width: 767px) 100vw, 50vw"
                 alt="The New Grange dementia care home in Worthing"
                 fill
                 className="object-cover"
@@ -110,8 +110,8 @@ const IntroductionSection = () => {
 
             <div className="flex gap-10 mt-4">
               <div className="reveal">
-                <p className="text-3xl font-semibold text-gray-900">48</p>
-                <p className="text-md text-gray-500">Bedrooms</p>
+                <p className="text-3xl font-semibold text-gray-900">Up to 58</p>
+                <p className="text-md text-gray-500">Residents, Registered Capacity</p>
               </div>
               <div className="reveal">
                 <p className="text-3xl font-semibold text-gray-900">24/7</p>

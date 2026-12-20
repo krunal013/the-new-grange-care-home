@@ -1,41 +1,33 @@
-// ui/Preloader.jsx
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Logo from "../../public/assets/images/Brand/Loadingbutterfly.png"; // change path
+import Logo from "../../public/assets/images/Brand/Loadingbutterfly.png";
+
+const SHOW_MS = 800;
+const FADE_MS = 500; // matches duration-500 below
 
 export default function Preloader() {
-  const [hide, setHide] = useState(false);
+  const [stage, setStage] = useState("show"); // show → fade → gone
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
-
-    const timer = setTimeout(() => {
-      setHide(true);
-
-      setTimeout(() => {
-        document.body.style.overflow = "auto";
-      }, 1200);
-    }, 2600);
-
+    const fade = setTimeout(() => setStage("fade"), SHOW_MS);
+    // Remove it completely: its blurred, moving background is heavy to draw
+    // and would otherwise keep running behind the page.
+    const gone = setTimeout(() => setStage("gone"), SHOW_MS + FADE_MS);
     return () => {
-      clearTimeout(timer);
-      document.body.style.overflow = "auto";
+      clearTimeout(fade);
+      clearTimeout(gone);
     };
   }, []);
 
+  if (stage === "gone") return null;
+
   return (
     <div
-      className={`
-        fixed inset-0 z-[999999]
-        overflow-hidden
-        bg-white
-        flex items-center justify-center
-        transition-opacity duration-700 ease-in-out
-        ${hide ? "opacity-0 pointer-events-none" : "opacity-100"}
-      `}
+      className={`fixed inset-0 z-[999999] flex items-center justify-center overflow-hidden bg-white transition-opacity duration-500 ${
+        stage === "fade" ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
     >
       {/* Background gradients */}
       <div className="absolute inset-0">
@@ -43,32 +35,17 @@ export default function Preloader() {
         <div className="loader-gradient loader-gradient-2" />
         <div className="loader-gradient loader-gradient-3" />
       </div>
-
-      {/* Soft noise texture */}
-      <div className="absolute inset-0 bg-noise opacity-[0.03]" />
-
-      {/* White transition reveal */}
-      {/* White overlay reveal */}
-<div
-  className={`
-    absolute inset-0 bg-white/85 backdrop-blur-[2px]
-    transition-transform duration-[1600ms]
-    ease-[cubic-bezier(0.77,0,0.175,1)]
-    ${hide ? "-translate-y-full" : "translate-y-0"}
-  `}
-/>
+      <div className="absolute inset-0 bg-white/85" />
 
       {/* Center content */}
       <div className="relative z-10 flex flex-col items-center">
-        <div className="relative">
-          <div className="absolute inset-0 bg-[#d4b2ff] blur-3xl opacity-30 scale-[1.8]" />
-
-          <Image
-            src={Logo}
-            alt="The New Grange"
-            priority
-            className="relative w-[120px] md:w-[160px] animate-loaderFloat"/>
-        </div>
+        <Image
+          src={Logo}
+          alt="The New Grange"
+          priority
+          sizes="160px"
+          className="relative w-[120px] animate-loaderFloat md:w-[160px]"
+        />
 
         {/* Minimal loading dots */}
         <div className="mt-8 flex gap-2">

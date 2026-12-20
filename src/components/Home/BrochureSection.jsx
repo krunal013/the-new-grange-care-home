@@ -47,7 +47,7 @@ if (!response.ok) {
 
       if (response.ok && result.success) {
         const link = document.createElement("a");
-        link.href = "/assets/files/BeechHouseBrochure.pdf";
+        link.href = "/assets/files/The-New-Grange-brochure.pdf";
         link.download = "The-New-Grange-brochure.pdf";
         link.click();
 
@@ -75,7 +75,7 @@ if (!response.ok) {
           {/* LEFT — IMAGE fills fully, no padding */}
           <div className="relative hidden md:block">
             <Image
-              src="/assets/IMG/EXT/Home.webp"
+              src="/assets/IMG/EXT/Home.webp" sizes="(max-width: 767px) 1px, 640px"
               alt="The New Grange dementia care home, Worthing"
               fill
               className="object-cover"
@@ -112,7 +112,7 @@ if (!response.ok) {
 
               <div className="space-y-2 mb-6">
                 {[
-                  "48 personalised bedrooms near the seafront",
+                  "Personalised bedrooms near the seafront",
                   "24-hour residential dementia care",
                   "Home-cooked meals, activities & days out",
                 ].map((item, index) => (

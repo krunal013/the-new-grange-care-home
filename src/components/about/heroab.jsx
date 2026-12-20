@@ -71,7 +71,7 @@ function AboutHeroSplit() {
                 className="min-w-full h-full relative"
               >
                 <Image
-                  src={img}
+                  src={img} sizes="(max-width: 767px) 100vw, 760px"
                   alt="Care home"
                   fill
                   className="object-cover"

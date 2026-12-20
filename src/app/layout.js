@@ -3,10 +3,10 @@ import { Livvic } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/section/navbar/navbar";
 import Footer from "@/components/section/footer/footer";
-import SmoothScroll from "@/ui/SmoothScroll";
 import PageTransition from "@/ui/PageTransition";
 import RevealProvider from "@/ui/RevealProvider"; // 👈 ADD THIS
 import CookieBanner from "@/ui/CookieBanner";
+import EnquiryDrawer from "@/ui/EnquiryDrawer";
 import ScrollToTop from "@/ui/ScrollToTop";
 import Script from "next/script";
 import Preloader from "@/ui/Preloader";
@@ -16,7 +16,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 const livvic = Livvic({
   subsets: ["latin"],
   weight: [
-    "100","200","300","400","500","600","700","900"
+    "400","500","600","700","900"
   ],
   style: ["normal", "italic"],
   variable: "--font-livvic",
@@ -129,7 +129,6 @@ export default function RootLayout({ children }) {
   <Navbar />
 
   <main className="flex-1">
-    <SmoothScroll>
       <RevealProvider>
         <PageTransition>
           <ScrollToTop />
@@ -137,10 +136,10 @@ export default function RootLayout({ children }) {
           <SpeedInsights />
         </PageTransition>
       </RevealProvider>
-    </SmoothScroll>
   </main>
 
   <CookieBanner />
+  <EnquiryDrawer />
   <Footer />
 
 <script

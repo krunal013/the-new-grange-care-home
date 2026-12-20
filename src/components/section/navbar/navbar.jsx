@@ -30,7 +30,7 @@
 //               className="text-xl font-semibold tracking-wide flex items-center gap-2"
 //             >
 //               Hatley Court Haven
-//               <Image src={Logo} alt="Logo" className="w-10 h-8 mb-1" />
+//               <Image src={Logo} sizes="75px" alt="Logo" className="w-10 h-8 mb-1" />
 //             </Link>
 
 //             {/* Desktop Nav */}
@@ -131,7 +131,7 @@
 //             className="text-xl font-semibold tracking-wide flex items-center gap-2 px-3"
 //           >
 //             Hatley Court Haven
-//             <Image src={Logo} alt="Logo" className="w-10 h-8 mb-1" />
+//             <Image src={Logo} sizes="75px" alt="Logo" className="w-10 h-8 mb-1" />
 //           </Link>
 //           {/* Nav */}
 //           <nav className="flex items-center gap-1 text-sm font-medium">
@@ -276,8 +276,6 @@ export default function ExpandableHeader() {
           transition:
             "background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease",
           background: scrolled ? "rgba(255,255,255,0.97)" : "transparent",
-          backdropFilter: scrolled ? "blur(18px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(18px)" : "none",
           borderBottom: scrolled
             ? "1px solid rgba(139,92,246,0.12)"
             : "1px solid transparent",
@@ -424,7 +422,7 @@ export default function ExpandableHeader() {
             }}
           >
             <Image
-              src={Logo}
+              src={Logo} sizes="75px"
               alt="The New Grange Dementia Care Home logo"
               style={{
                 objectFit: "contain",
@@ -476,7 +474,6 @@ export default function ExpandableHeader() {
               border: scrolled ? "1px" : "0px",
               borderRadius: 9999,
               padding: "6px 12px",
-              backdropFilter: "blur(8px)",
             }}
           >
             {NAV_LINKS.map((link) => (
@@ -533,6 +530,7 @@ export default function ExpandableHeader() {
           >
             <Link
               href={BOOK_VISIT_URL}
+            data-full-page
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -588,8 +586,6 @@ export default function ExpandableHeader() {
           inset: 0,
           zIndex: 998,
           background: "rgba(30,0,60,0.45)",
-          backdropFilter: "blur(4px)",
-          WebkitBackdropFilter: "blur(4px)",
           opacity: open ? 1 : 0,
           pointerEvents: open ? "auto" : "none",
           transition: "opacity 0.4s cubic-bezier(0.16,1,0.3,1)",
@@ -610,8 +606,6 @@ export default function ExpandableHeader() {
           maxHeight: open ? "min(88vh, 680px)" : 60,
           borderRadius: 35,
           background: open ? "#fff" : "rgba(255,255,255,0.97)",
-          backdropFilter: open ? "none" : "blur(18px)",
-          WebkitBackdropFilter: open ? "none" : "blur(18px)",
           overflow: "hidden",
           transition:
             "width 1.2s cubic-bezier(0.16,1,0.3,1), max-height 0.9s cubic-bezier(0.16,1,0.3,1), border-radius 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease, background 0.3s ease",
@@ -644,7 +638,7 @@ export default function ExpandableHeader() {
             }}
           >
             <Image
-              src={Logo}
+              src={Logo} sizes="75px"
               alt="The New Grange logo"
               width={32}
               height={32}
@@ -764,6 +758,7 @@ export default function ExpandableHeader() {
           {/* CTA block */}
           <Link
             href={BOOK_VISIT_URL}
+            data-full-page
             onClick={() => setOpen(false)}
             style={{
               display: "flex",

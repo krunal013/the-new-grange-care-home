@@ -55,7 +55,7 @@ const cards = [
               {/* IMAGE */}
               <div className="rounded-3xl overflow-hidden">
                 <Image
-                  src={card.img}
+                  src={card.img} sizes="(max-width: 767px) 100vw, 520px"
                   alt={card.title}
                   className="w-full h-[280px] object-cover"
                 />

@@ -46,7 +46,7 @@ const CareSection = () => {
     >
       {/* 🌸 Decorative Flower */}
       <div className="absolute top-30 lg:top-5 right-10 h-30 w-30 lg:h-58 lg:w-58 pointer-events-none opacity-40 z-0 scale-110">
-        <Image src={Butterfly} alt="Flower prop" priority />
+        <Image src={Butterfly} alt="Flower prop" sizes="232px" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-0">
@@ -56,7 +56,7 @@ const CareSection = () => {
             How We <span className="text-purple-600">Care for Your Family</span>
           </h2>
           <p className="reveal text-gray-600 text-lg">
-            At The New Grange we care for up to 48 people living with dementia.
+            The New Grange is registered to accommodate up to 58 residents.
             We take time to understand who your loved one is, not just their
             diagnosis, so they can live each day with comfort, purpose and dignity.
           </p>
@@ -72,7 +72,7 @@ const CareSection = () => {
               {/* Image */}
               <div className="w-full p-3">
                 <Image
-                  src={service.img}
+                  src={service.img} sizes="(max-width: 767px) 100vw, 400px"
                   alt={service.title}
                   className="w-full aspect-[16/10] object-cover rounded-2xl"
                 />

@@ -260,7 +260,7 @@ function Reviewd() {
         <div>
           <div className="mb-6">
             <Image
-              src={CareHomeUk}
+              src={CareHomeUk} sizes="200px"
               alt="Carehome.co.uk reviews logo"
               className="h-10 w-auto "
             />
@@ -339,7 +339,7 @@ function Reviewd() {
     <FadeUp delay={400} className="h-full w-full sm:max-w-[420px]">
       <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-inner flex items-center justify-center h-full max-h-[257px]">
         <Image
-          src={OpenScore}
+          src={OpenScore} sizes="232px"
           alt="OpenScore Logo"
           className="w-58 h-auto object-contain"
         />
@@ -349,7 +349,7 @@ function Reviewd() {
 <FadeUp delay={500} className="h-full w-full sm:max-w-[420px]">
   <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-inner flex flex-col items-center justify-center h-full min-h-[257px] gap-4">
     <Image
-      src={Qr}
+      src={Qr} sizes="160px"
       alt="QR Code to leave a review"
       className="w-40 h-40 object-contain"
     />

@@ -50,7 +50,7 @@ export default function FAQPage() {
 const faqs = [
   {
     q: "What type of care does The New Grange provide?",
-    a: "The New Grange is a residential dementia care home providing 24-hour care for up to 48 people aged 65 and over who are living with dementia. Every resident is supported with patience, dignity and a care plan built around who they are.",
+    a: "The New Grange is a residential dementia care home providing 24-hour care for people aged 65 and over who are living with dementia. We are registered to accommodate up to 58 residents. Every resident is supported with patience, dignity and a care plan built around who they are.",
   },
   {
     q: "Do you provide nursing care?",
@@ -70,7 +70,7 @@ const faqs = [
   },
   {
     q: "What facilities are available at The New Grange?",
-    a: "Alongside 48 bedrooms, residents enjoy a spacious main lounge, a quiet lounge, a large dining room, a Hydration Station, an in-house hair salon, a dedicated reminiscence therapy room, and a large, secure rear garden with decking.",
+    a: "Alongside their own comfortable bedrooms, residents enjoy a spacious main lounge, a quiet lounge, a large dining room, a Hydration Station, an in-house hair salon, a dedicated reminiscence therapy room, and a large, secure rear garden with decking.",
   },
   {
     q: "What about meals and special diets?",

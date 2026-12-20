@@ -28,7 +28,7 @@ function CareTeam() {
           {/* IMAGE */}
           <div className="relative">
             <Image
-              src="/assets/images/Home/DesignOurCare.png"
+              src="/assets/images/Home/DesignOurCare.png" sizes="(max-width: 600px) 100vw, 500px"
               alt="Care team"
               className="rounded-2xl"
               width={500}
@@ -49,7 +49,7 @@ function CareTeam() {
           {/* IMAGE */}
           <div className="relative lg:order-1 order-2">
            <Image
-  src="/assets/images/Home/DesignTwo.png"
+  src="/assets/images/Home/DesignTwo.png" sizes="(max-width: 600px) 100vw, 500px"
   alt="Care team interaction"
   className="rounded-2xl"
   width={500}
