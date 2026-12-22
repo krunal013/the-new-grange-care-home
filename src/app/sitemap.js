@@ -23,6 +23,12 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/care-fees-and-funding`,
+      lastModified: lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/facilities`,
       lastModified: lastModified,
       changeFrequency: "monthly",

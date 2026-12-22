@@ -9,6 +9,7 @@ import {
 } from "@hugeicons/core-free-icons/index";
 import BgatContent from "../../../public/assets/images/bgleaves.svg";
 import TurnstileCaptcha from "../common/TurnstileCaptcha";
+import { BROCHURE_PDF } from "@/lib/site";
 
 const BrochureSection = () => {
   const [form, setForm] = useState({ name: "", email: "" });
@@ -47,8 +48,8 @@ if (!response.ok) {
 
       if (response.ok && result.success) {
         const link = document.createElement("a");
-        link.href = "/assets/files/The-New-Grange-brochure.pdf";
-        link.download = "The-New-Grange-brochure.pdf";
+        link.href = BROCHURE_PDF;
+        link.download = "The-New-Grange-Finding-a-Care-Home.pdf";
         link.click();
 
         alert("Thank you! Your brochure download has started.");
@@ -98,23 +99,23 @@ if (!response.ok) {
             {/* CONTENT (keep above bg) */}
             <div className="relative z-10">
               <p className="text-purple-300 text-xs font-semibold uppercase tracking-widest mb-3">
-                Our Brochure
+                Our Guide for Families
               </p>
 
               <h2 className="text-3xl md:text-4xl font-semibold leading-tight mb-4">
-                Explore Life at <br /> The New Grange
+                Finding the Right <br /> Care Home
               </h2>
 
               <p className="text-purple-200 text-[15px] leading-relaxed mb-7 max-w-sm">
-                Take your time with our brochure. Share it with the family, read it
-                at your own pace, and see the home your loved one could be part of.
+                A practical, reassuring guide to choosing residential and dementia
+                care. Read it at your own pace and share it with the family.
               </p>
 
               <div className="space-y-2 mb-6">
                 {[
-                  "Personalised bedrooms near the seafront",
-                  "24-hour residential dementia care",
-                  "Home-cooked meals, activities & days out",
+                  "Types of care and what to look for",
+                  "Understanding fees and funding",
+                  "A checklist to take on your visits",
                 ].map((item, index) => (
                   <div
                     key={index}

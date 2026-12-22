@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, EMAIL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, COMPANY, CQC, EMAIL, FUNDING_URL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
 import Image from "next/image";
 import HavenCare from "@/../public/assets/images/Brand/HavenCare.jpg";
 import {
@@ -112,6 +112,9 @@ const Footer = () => {
   <li>
     <Link href="/contact-us">Family Support</Link>
   </li>
+  <li>
+    <Link href={FUNDING_URL}>Care Fees and Funding</Link>
+  </li>
 </ul>
             </div>
           </div>
@@ -177,12 +180,18 @@ const Footer = () => {
 
         {/* BOTTOM BAR */}
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-purple-200 text-sm">
-          <p className="text-center md:text-left">
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> The New Grange
-          </p>
+          <div className="text-center md:text-left space-y-1">
+            <p>
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {COMPANY.name}. All rights reserved. Part of Haven Care Home Management Group.
+            </p>
+            <p className="text-xs text-purple-300">
+              Registered in England and Wales. Company number: {COMPANY.number}. Registered office: {COMPANY.office}.
+            </p>
+          </div>
 
-          <div className="flex gap-6 mt-3 md:mt-0">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-3 md:mt-0 md:ml-6 shrink-0">
             <Link href="/terms-conditions">Terms & Conditions</Link>
+            <a href={CQC.url} target="_blank" rel="noopener noreferrer">CQC profile and inspection report</a>
           </div>
         </div>
       </div>
