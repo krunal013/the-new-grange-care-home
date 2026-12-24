@@ -3,10 +3,10 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Call02Icon, FavouriteIcon, InLoveIcon } from "@hugeicons/core-free-icons/index";
+import { Call02Icon, Facebook01Icon, FavouriteIcon, InLoveIcon } from "@hugeicons/core-free-icons/index";
 import { HugeiconsIcon } from "@hugeicons/react";
 import EnquiryForm from "../common/EnquiryForm";
-import { ENQUIRY_REASONS } from "@/lib/site";
+import { ENQUIRY_REASONS, FACEBOOK_URL } from "@/lib/site";
 
 const formStyles = {
   formType: "contact-page",
@@ -94,6 +94,24 @@ const ContactForm = () => {
             </a>
 
           </div>
+
+          {/* FACEBOOK (all screen sizes) */}
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-4 flex items-center gap-4 bg-white border border-gray-200 hover:border-purple-400 px-6 py-4 rounded-full transition-all duration-200"
+          >
+            <div className="bg-purple-100 text-purple-600 p-3 rounded-full">
+              <HugeiconsIcon icon={Facebook01Icon} />
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Follow us</p>
+              <p className="text-base font-medium text-gray-900 group-hover:text-purple-600">
+                Facebook
+              </p>
+            </div>
+          </a>
         </div>
 
         {/* RIGHT FORM */}

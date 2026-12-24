@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { FACEBOOK_URL, SITE_URL } from "@/lib/site";
 import { Livvic } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/section/navbar/navbar";
@@ -162,6 +162,7 @@ export default function RootLayout({ children }) {
           name: "The New Grange Dementia Care Home",
           url: `${SITE_URL}`,
           logo: `${SITE_URL}/android-chrome-512x512.png`,
+          sameAs: [FACEBOOK_URL],
         },
         {
           "@type": "LocalBusiness",

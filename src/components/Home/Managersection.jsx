@@ -31,7 +31,7 @@ function Managersection() {
             </h2>
 
             <p className="text-gray-600 mt-4 text-xl leading-relaxed">
-              Emma has been part of The New Grange since 2010, and in that time she has helped build the warm, family-like home it is today. She knows our residents by name, by story and by the little things that make them smile, and she leads a team that cares for one another as much as for the people who live here.
+              Emma has been part of The New Grange since 2011, and in that time she has helped build the warm, family-like home it is today. She knows our residents by name, by story and by the little things that make them smile, and she leads a team that cares for one another as much as for the people who live here.
             </p>
 
             <p className="text-gray-600 mt-3 text-xl leading-relaxed">

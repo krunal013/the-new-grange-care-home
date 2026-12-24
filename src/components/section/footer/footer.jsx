@@ -2,11 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, COMPANY, CQC, EMAIL, FUNDING_URL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
+import { BOOK_VISIT_URL, CHECK_AVAILABILITY_URL, COMPANY, CQC, EMAIL, FACEBOOK_URL, FUNDING_URL, PHONE_DISPLAY, PHONE_HREF, REFERRAL_URL } from "@/lib/site";
 import Image from "next/image";
 import HavenCare from "@/../public/assets/images/Brand/HavenCare.jpg";
 import {
   Call02Icon,
+  Facebook01Icon,
   LocationFavourite01Icon,
   MailLove01Icon,
 } from "@hugeicons/core-free-icons/index";
@@ -61,6 +62,16 @@ const Footer = () => {
                 Make a Referral
               </Link>
             </div>
+
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm md:text-base text-white transition hover:bg-white hover:text-purple-900"
+            >
+              <HugeiconsIcon icon={Facebook01Icon} size={20} />
+              Follow us on Facebook
+            </a>
           </div>
 
           {/* MOBILE 2 COLUMN LINKS */}

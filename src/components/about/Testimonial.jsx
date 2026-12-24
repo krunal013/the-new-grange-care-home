@@ -170,9 +170,6 @@ useEffect(() => {
         </button>
       </Link>
 
-      <style jsx>{`
-       
-      `}</style>
 
 {selectedReview &&
   createPortal(
@@ -264,63 +261,7 @@ useEffect(() => {
     </>,
     document.body
   )}
-<style jsx>{`
-  @keyframes scroll-left {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(-50% - 12px));
-    }
-  }
 
-  .animate-scroll-left {
-    animation: scroll-left 130s linear infinite;
-  }
-`}</style>
-
-<style jsx global>{`
-  @keyframes modalIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95) translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
-  @keyframes sheetUp {
-    from {
-      transform: translateY(100%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  .animate-modalIn {
-    animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .animate-sheetUp {
-    animation: sheetUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .animate-fadeIn {
-    animation: fadeIn 0.25s ease;
-  }
-`}</style>
     </section>
   );
 }

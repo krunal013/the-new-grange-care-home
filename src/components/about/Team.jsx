@@ -48,7 +48,7 @@ function Team() {
       id: "leadership",
       title: "A Team That Feels Like Family",
       desc1:
-        "Our Manager, Deputy Manager and two other team members have been at The New Grange since 2010, and most of the team since 2015 and 2016. That kind of loyalty is rare, and it means your loved one is cared for by familiar faces who truly know them.",
+        "Our Manager and Deputy Manager have been at The New Grange since 2011, two other team members since 2010, and most of the team since 2015 and 2016. That kind of loyalty is rare, and it means your loved one is cared for by familiar faces who truly know them.",
       desc2:
         "We look after one another as well as the residents, and that warmth is something families tell us they feel the moment they walk through the door.",
       images: [

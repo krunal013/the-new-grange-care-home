@@ -12,6 +12,8 @@ export const COMPANY = {
   office: "7 The Parade, Sudbury Heights Avenue, Greenford, Middlesex, UB6 0LZ",
 };
 
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100039789687114";
+
 export const EMAIL = "admin@thenewgrange-dementiacarehome.co.uk";
 
 // carehome.co.uk profile for The New Grange (10001070VERN / review id 8711).

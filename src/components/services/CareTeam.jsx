@@ -21,7 +21,7 @@ function CareTeam() {
             </h2>
 
             <p className="mt-4 text-[#5b4b7a] text-sm sm:text-lg leading-relaxed">
-              Our Manager, Deputy Manager and two other team members have been with The New Grange since 2010, and most of the team since 2015 and 2016. We look after one another as well as the residents, and that steady, family feeling makes a real difference to people living with dementia.
+              Our Manager and Deputy Manager have been with The New Grange since 2011, two other team members since 2010, and most of the team since 2015 and 2016. We look after one another as well as the residents, and that steady, family feeling makes a real difference to people living with dementia.
             </p>
           </div>
 
